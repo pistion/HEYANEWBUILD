@@ -188,7 +188,7 @@ const getChatbotFallbackResponse = (userMessage) => {
   }
 
   if (hasAny("contact", "email", "phone", "call", "location", "address")) {
-    return `You can contact HEYA Talent Solutions by email at ${getBusinessEmail()}, phone at 71555038, or through the Contact page. The team is based in Port Moresby, Papua New Guinea.`;
+    return `You can contact HEYA Talent Solutions by email at ${getBusinessEmail()} or through the Contact page. The team is based in Port Moresby, Papua New Guinea.`;
   }
 
   if (hasAny("industry", "mining", "oil", "gas", "construction", "engineering", "security", "public sector", "government", "private business", "resources", "fifo")) {

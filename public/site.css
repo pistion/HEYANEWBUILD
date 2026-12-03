@@ -9442,11 +9442,11 @@ body.apply-modal-open {
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; align-items: center;
   min-height: clamp(560px, 88vh, 940px);
-  background: var(--hv-navy-deep) url("/imgs/heya-hero-background.jpg?v=20261203") center right / cover no-repeat;
+  background: var(--hv-navy-deep);
   color: #fff;
   font-family: "Poppins", system-ui, sans-serif;
 }
-/* scrim: keeps the worker softly in the background, text side stays readable */
+/* scrim: keeps the text side readable */
 .hero-v2::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
@@ -9591,26 +9591,9 @@ body.apply-modal-open {
   .hero-v2__content { padding-block: 120px 96px; }
 }
 
-/* Founder section with portrait + highlight cards */
-.founder__grid {
-  display: grid; grid-template-columns: minmax(260px, 5fr) 7fr;
-  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
-}
-.founder__photo { margin: 0; position: relative; }
-.founder__photo-frame {
-  position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden;
-  background: #e9eaec;
-  box-shadow: 0 1.6rem 3.2rem rgba(10, 28, 82, .18);
-}
-.founder__photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; display: block; }
-.founder__photo::before {
-  content: ""; position: absolute; inset: 1.1rem -1.1rem auto 1.1rem; aspect-ratio: 4 / 5; z-index: -1;
-  border-radius: 22px; border: 2px solid rgba(214, 28, 36, .35);
-}
-.founder__photo { isolation: isolate; }
-.founder__photo figcaption { display: grid; gap: 2px; margin-top: 1.9rem; padding-left: .9rem; border-left: 3px solid #d61c24; }
-.founder__photo figcaption span { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #d61c24; }
-.founder__photo figcaption strong { font-size: 1.25rem; line-height: 1.2; color: #0a1c52; }
+/* Founder section: text + highlight cards */
+.founder__grid { display: block; }
+.founder__body { max-width: 860px; }
 .founder__body { display: grid; gap: 1rem; align-content: center; }
 .founder__body h2 { margin: 0; }
 .founder__lead { margin: 0; max-width: 60ch; }
@@ -9632,33 +9615,10 @@ body.apply-modal-open {
   background: rgba(214, 28, 36, .08); color: #d61c24; font-size: 1rem;
 }
 .founder__body .text-link { justify-self: start; }
-@media (max-width: 900px) {
-  .founder__grid { grid-template-columns: 1fr; }
-  .founder__photo { max-width: 380px; width: calc(100% - 1.1rem); justify-self: center; margin-bottom: .5rem; }
-}
 @media (max-width: 520px) {
   .founder__cards { grid-template-columns: 1fr; }
   .founder__cards li { padding: .85rem 1rem; }
 }
-
-/* About page founder photo */
-.founder-block__photo {
-  margin: 0 0 1.5rem; width: min(260px, 70vw); aspect-ratio: 4 / 5;
-  border-radius: 20px; overflow: hidden; background: #e9eaec;
-  box-shadow: 0 1.2rem 2.6rem rgba(10, 28, 82, .16);
-  outline: 2px solid rgba(214, 28, 36, .3); outline-offset: 6px;
-}
-.founder-block__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; display: block; }
-
-/* Contact page founder card */
-.contact-person { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-.contact-person__photo {
-  flex: none; width: 76px; height: 76px; border-radius: 50%;
-  object-fit: cover; object-position: 50% 10%; background: #e9eaec;
-  border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(214, 28, 36, .35), 0 .6rem 1.2rem rgba(10, 28, 82, .15);
-}
-.contact-person h2 { margin: 0; }
-.contact-person__role { margin: .2rem 0 0; font-size: .9rem; color: var(--muted, #5b6474); }
 
 /* Hero v2 — shorter variant for inner pages (About) */
 .hero-v2--page { min-height: clamp(380px, 56vh, 560px); }
@@ -9672,17 +9632,6 @@ body.apply-modal-open {
   .hero-v2--page .hero-v2__logo { width: 110vw; right: -40vw; top: 45%; }
 }
 
-/* Founder section: smaller, subtler portrait */
-.founder__grid { grid-template-columns: minmax(200px, 280px) 1fr; gap: clamp(2rem, 5vw, 4rem); }
-.founder__photo-frame { border-radius: 18px; box-shadow: 0 .8rem 1.8rem rgba(10, 28, 82, .10); }
-.founder__photo::before { inset: .7rem -.7rem auto .7rem; border-radius: 18px; border: 1px solid rgba(214, 28, 36, .2); }
-.founder__photo figcaption { margin-top: 1.4rem; }
-.founder__photo figcaption strong { font-size: 1.05rem; }
-@media (max-width: 900px) {
-  .founder__grid { grid-template-columns: 1fr; }
-  .founder__photo { max-width: 240px; justify-self: start; }
-}
-
 /* Mobile menu fix: the header's backdrop-filter makes it the containing block
    for the fixed .mobile-menu, so after scrolling the menu opened off-screen
    while body scroll was locked. Drop the filter while the menu is open. */
@@ -9690,3 +9639,6 @@ body.menu-open .site-header {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* Contact page: founder role line */
+.contact-role { margin: -.4rem 0 1rem; font-size: .9rem; color: var(--muted, #5b6474); }
