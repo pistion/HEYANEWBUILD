@@ -1,0 +1,81 @@
+// modals — moved from styles.css lines 2924-3003
+
+/* ===== Position edit modal ===== */
+.edit-modal {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  width: min(840px, 94vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow:  var(--shadow-lg);
+  animation: liftIn 320ms cubic-bezier(.34,1.56,.64,1);
+  overflow: hidden;
+}
+.edit-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px 16px;
+  border-bottom: 1px solid var(--line-2);
+}
+.edit-modal-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-5xl);
+  line-height: 1.1;
+  margin-top: 4px;
+  letter-spacing: -0.01em;
+}
+.edit-modal-body {
+  padding: 22px 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+.edit-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px;
+  border-top: 1px solid var(--line-2);
+  background: var(--c-cream);
+}
+
+.menu-item.disabled {
+  color: var(--muted-2);
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+.menu-item.disabled:hover { background: transparent; }
+
+/* ===== Image upload zone ===== */
+.img-upload-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  border: 2px dashed var(--line-2);
+  border-radius: var(--radius-md);
+  background: var(--surface-2, var(--c-surface));
+  padding: 10px;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+  /* Reset button defaults */
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.img-upload-zone:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--c-white);
+}
+.img-upload-zone:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

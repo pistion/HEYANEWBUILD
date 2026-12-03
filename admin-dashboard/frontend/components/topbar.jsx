@@ -1,3 +1,26 @@
+// Notification timestamps are stored as ISO dates (UTC) in career_notifications.created_at.
+function parseNotificationDate(value) {
+  if (!value) return null;
+  const text = String(value);
+  const date = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(text) ? text : text.replace(" ", "T") + "Z");
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function notificationDayLabel(value) {
+  const date = parseNotificationDate(value);
+  if (!date) return "Earlier";
+  const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const days = Math.round((startOf(new Date()) - startOf(date)) / 86400000);
+  if (days === 0) return "Today";
+  if (days === 1) return "Yesterday";
+  return date.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+}
+
+function notificationTimeLabel(value) {
+  const date = parseNotificationDate(value);
+  return date ? date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "";
+}
+
 function Topbar({
   view,
   onLogout,
@@ -5,6 +28,7 @@ function Topbar({
   notifications = [],
   notificationSummary = {},
   onMarkNotificationRead,
+  onMarkAllNotificationsRead,
   onDeleteNotification,
   settings,
   messages = [],
@@ -36,10 +60,6 @@ function Topbar({
     () => Number(notificationSummary.unread || notifications.filter((item) => item.status === "unread").length || 0),
     [notificationSummary.unread, notifications]
   );
-  const quickNotification = React.useMemo(
-    () => notifications.find((item) => item.status === "unread") || notifications[0] || null,
-    [notifications]
-  );
   const unreadMessageCount = React.useMemo(
     () => Number(messageSummary.unread || messages.filter((item) => item.status === "unread").length || 0),
     [messageSummary.unread, messages]
@@ -48,10 +68,6 @@ function Topbar({
     () => messages.filter((item) => item.status !== "archived").slice(0, 8),
     [messages]
   );
-  const accountSettings = settings?.accountSettings || {};
-  const profile = settings?.profile || {};
-  const displayName = accountSettings.fullName || profile.displayName || profile.username || "Dashboard Admin";
-  const initials = displayName.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase() || "DA";
 
   React.useEffect(() => {
     const onKey = (event) => {
@@ -111,92 +127,55 @@ function Topbar({
 
   return (
     <header className="topbar">
-      <div className="crumbs">HEYA <span style={{ margin: "0 6px", color: "var(--muted-2)" }}>/</span> <b>{labels[view] || ""}</b></div>
-      <div className="searchbar" style={{ marginLeft: 16 }}>
+      <nav className="crumbs" aria-label="Breadcrumb"><span>HEYA</span><I.ChevronRight className="crumbs__sep" /><b>{labels[view] || ""}</b></nav>
+      <label className="searchbar">
         <I.Search />
         <input placeholder="Search positions, applicants, notes..." />
-        <span className="kbd">CMD K</span>
-      </div>
+        <span className="kbd">⌘K</span>
+      </label>
       <div className="topbar-actions">
-        <div className="topbar-profile">
-          <div className="avatar tone-c topbar-profile__avatar">
-            {(accountSettings.avatarUrl || profile.avatarUrl) ? <img src={accountSettings.avatarUrl || profile.avatarUrl} alt={displayName} /> : initials}
-          </div>
-        </div>
-
-        <div className="notifications-wrap inbox-wrap">
-          <button className="icon-btn notifications-btn" title="Inbox messages" onClick={() => {
-            setMessagesOpen((value) => !value);
-            setNotificationsOpen(false);
-          }}>
-            <I.Mail />
-            {unreadMessageCount > 0 && <sup className="notif-count">{unreadMessageCount > 9 ? "9+" : unreadMessageCount}</sup>}
-          </button>
-          {messagesOpen && (
-            <>
-              <div className="menu-scrim" onClick={() => setMessagesOpen(false)} />
-              <div className="notifications-menu inbox-menu">
-                <div className="notifications-menu__head">
-                  <div style={{ fontWeight: 600 }}>Inbox</div>
-                  <div className="mono" style={{ fontSize: 10, color: "var(--muted)" }}>{unreadMessageCount} unread</div>
-                </div>
-                {visibleMessages.length === 0 && (
-                  <div className="notifications-empty">No application or CV messages yet.</div>
-                )}
-                {visibleMessages.map((item) => (
-                  <button key={item.id} className={"inbox-item " + (item.status === "unread" ? "is-unread" : "")} onClick={() => openMessage(item)}>
-                    <span className={"notifications-item__pill notifications-item__pill--" + (item.status === "unread" ? "urgent" : "info")}></span>
-                    <span>
-                      <span className="inbox-item__title">{item.subject || "New message"}</span>
-                      <span className="inbox-item__detail">{item.name} - {item.email || "no email"}</span>
-                      <span className="inbox-item__meta">{item.receivedAt || item.createdAt}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-
         <div className="notifications-wrap">
-          <div className="notification-hover-target">
-            <button className="icon-btn notifications-btn" title="Notifications" onClick={() => {
-              setNotificationsOpen((value) => !value);
-              setMessagesOpen(false);
-            }}>
-              <I.Bell />
-              {notificationCount > 0 && <sup className="notif-count">{notificationCount > 9 ? "9+" : notificationCount}</sup>}
-            </button>
-            {quickNotification && (
-              <div className="notification-quick-actions">
-                <button onClick={(event) => { event.stopPropagation(); markNotificationRead(quickNotification); }}>Mark as read</button>
-                <button onClick={(event) => { event.stopPropagation(); deleteNotification(quickNotification); }}>Delete</button>
-              </div>
-            )}
-          </div>
+          <button className="icon-btn notifications-btn" title="Notifications" onClick={() => {
+            setNotificationsOpen((value) => !value);
+            setMessagesOpen(false);
+          }}>
+            <I.Bell />
+            {notificationCount > 0 && <sup className="notif-count">{notificationCount > 9 ? "9+" : notificationCount}</sup>}
+          </button>
           {notificationsOpen && (
             <>
               <div className="menu-scrim" onClick={() => setNotificationsOpen(false)} />
               <div className="notifications-menu">
                 <div className="notifications-menu__head">
                   <div style={{ fontWeight: 600 }}>Notifications</div>
-                  <div className="mono" style={{ fontSize: 10, color: "var(--muted)" }}>{notificationCount} unread</div>
+                  <div className="notifications-menu__head-actions">
+                    <span className="mono" style={{ fontSize: 10, color: "var(--muted)" }}>{notificationCount} unread</span>
+                    {notificationCount > 0 && onMarkAllNotificationsRead && (
+                      <button className="notifications-mark-all" onClick={() => onMarkAllNotificationsRead()}>Mark all as read</button>
+                    )}
+                  </div>
                 </div>
                 {notifications.length === 0 && (
                   <div className="notifications-empty">No new dashboard notifications.</div>
                 )}
-                {notifications.map((item) => (
-                  <div key={item.id} className={"notifications-item " + (item.status === "read" ? "is-read" : "")}>
+                {notifications.map((item, index) => (
+                  <React.Fragment key={item.id}>
+                  {(index === 0 || notificationDayLabel(notifications[index - 1].createdAt) !== notificationDayLabel(item.createdAt)) && (
+                    <div className="notifications-group">{notificationDayLabel(item.createdAt)}</div>
+                  )}
+                  <div className={"notifications-item " + (item.status === "read" ? "is-read" : "")}>
                     <span className={"notifications-item__pill notifications-item__pill--" + (item.status === "unread" ? (item.tone || "info") : "read")}></span>
                     <div style={{ minWidth: 0 }}>
                       <div className="notifications-item__title">{item.title}</div>
                       <div className="notifications-item__detail">{item.detail}</div>
+                      <div className="notifications-item__time">{notificationTimeLabel(item.createdAt)}</div>
                       <div className="notifications-item__actions">
                         <button onClick={() => markNotificationRead(item)} disabled={item.status === "read"}>Mark as read</button>
                         <button onClick={() => deleteNotification(item)}>Delete</button>
                       </div>
                     </div>
                   </div>
+                  </React.Fragment>
                 ))}
               </div>
             </>

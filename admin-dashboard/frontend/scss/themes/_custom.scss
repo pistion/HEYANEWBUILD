@@ -1,0 +1,19 @@
+@use "../abstracts/mixins" as *;
+
+// =============================================================
+// CUSTOM THEMES
+// Add a theme by overriding only the palette colours you want to change.
+// Turn it on with <html data-theme="name">, e.g. in the browser console:
+//   document.documentElement.dataset.theme = "example-forest"
+// =============================================================
+
+// Example (remove or edit freely):
+@include theme("example-forest", (
+  "primary": #1f5130,
+  "primary-ink": #163b23,
+  "primary-soft": #dcebe0,
+  "bg": #eef4ef,
+  "surface": #f7fbf8,
+  "navy": #0f2a19,
+  "accent": #c98f2a,
+));

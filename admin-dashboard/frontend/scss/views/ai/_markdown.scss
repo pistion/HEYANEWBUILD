@@ -1,0 +1,166 @@
+// markdown — moved from styles.css lines 1305-1469
+
+/* ── RoxanneAI — Markdown Renderer ─────────────────────────────────── */
+
+.roxanne-md {
+  line-height: 1.65;
+  font-size: var(--fs-base-lg);
+  color: inherit;
+}
+
+/* Paragraphs */
+.roxanne-md p.roxanne-md-p {
+  margin: 0 0 9px;
+}
+.roxanne-md p.roxanne-md-p:last-child {
+  margin-bottom: 0;
+}
+
+/* Headings */
+.roxanne-md .roxanne-md-h1,
+.roxanne-md .roxanne-md-h2,
+.roxanne-md .roxanne-md-h3 {
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+  margin: 12px 0 5px;
+  color: var(--gold, var(--c-accent));
+}
+.roxanne-md .roxanne-md-h1 { font-size: 1.05em; }
+.roxanne-md .roxanne-md-h2 { font-size: 0.98em; }
+.roxanne-md .roxanne-md-h3 { font-size: 0.92em; color: inherit; opacity: 0.85; }
+.roxanne-md *:first-child.roxanne-md-h1,
+.roxanne-md *:first-child.roxanne-md-h2,
+.roxanne-md *:first-child.roxanne-md-h3 {
+  margin-top: 2px;
+}
+
+/* Inline code */
+.roxanne-md code.roxanne-md-code {
+  background: rgb(var(--c-accent-rgb) / 0.12);
+  border: 1px solid rgb(var(--c-accent-rgb) / 0.2);
+  border-radius: var(--radius-xs);
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--c-accent);
+  word-break: break-word;
+}
+.roxanne-ai-panel--light .roxanne-md code.roxanne-md-code {
+  background: rgb(var(--c-navy-rgb) / 0.07);
+  border-color: rgb(var(--c-navy-rgb) / 0.15);
+  color: var(--c-accent-ink);
+}
+
+/* Code blocks */
+.roxanne-md .roxanne-md-codeblock {
+  position: relative;
+  background: var(--c-code-bg);
+  border: 1px solid rgb(var(--c-white-rgb) / 0.07);
+  border-radius: var(--radius-md);
+  padding: 32px 14px 12px;
+  margin: 8px 0;
+  overflow-x: auto;
+}
+.roxanne-md .roxanne-md-codeblock pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.79em;
+  color: var(--c-code-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+}
+.roxanne-md .roxanne-md-codeblock code {
+  font-family: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* Language label inside code block */
+.roxanne-md .roxanne-md-lang {
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  font-size: var(--fs-2xs);
+  font-family: var(--font-mono);
+  color: rgb(var(--c-white-rgb) / 0.3);
+  text-transform: lowercase;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+/* Copy button inside code block */
+.roxanne-md .roxanne-md-copy {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgb(var(--c-white-rgb) / 0.06);
+  border: 1px solid rgb(var(--c-white-rgb) / 0.1);
+  border-radius: var(--radius-sm);
+  color: rgb(var(--c-white-rgb) / 0.45);
+  font-size: var(--fs-xs);
+  font-family: inherit;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+  line-height: 1;
+}
+.roxanne-md .roxanne-md-copy:hover {
+  background: rgb(var(--c-accent-rgb) / 0.15);
+  border-color: rgb(var(--c-accent-rgb) / 0.35);
+  color: var(--c-accent);
+}
+.roxanne-md .roxanne-md-copy.is-copied {
+  background: rgb(var(--c-accent-rgb) / 0.18);
+  border-color: rgb(var(--c-accent-rgb) / 0.4);
+  color: var(--c-accent);
+}
+
+/* Lists */
+.roxanne-md .roxanne-md-ul,
+.roxanne-md .roxanne-md-ol {
+  margin: 4px 0 9px;
+  padding-left: 18px;
+}
+.roxanne-md .roxanne-md-ul:last-child,
+.roxanne-md .roxanne-md-ol:last-child {
+  margin-bottom: 0;
+}
+.roxanne-md .roxanne-md-ul li,
+.roxanne-md .roxanne-md-ol li {
+  margin-bottom: 4px;
+  line-height: 1.55;
+}
+.roxanne-md .roxanne-md-ul {
+  list-style: none;
+  padding-left: 14px;
+}
+.roxanne-md .roxanne-md-ul li::before {
+  content: "›";
+  color: var(--gold, var(--c-accent));
+  font-weight: var(--fw-bold);
+  margin-right: 6px;
+  font-size: var(--fs-base);
+}
+.roxanne-ai-panel--light .roxanne-md .roxanne-md-ul li::before {
+  color: var(--c-accent-ink);
+}
+
+/* Horizontal rule */
+.roxanne-md .roxanne-md-hr {
+  border: none;
+  border-top: 1px solid rgb(var(--c-accent-rgb) / 0.2);
+  margin: 11px 0;
+}
+.roxanne-ai-panel--light .roxanne-md .roxanne-md-hr {
+  border-color: rgb(var(--c-navy-rgb) / 0.12);
+}
+
+/* Bold and italic inherit from parent */
+.roxanne-md strong { font-weight: var(--fw-bold); }
+.roxanne-md em { font-style: italic; opacity: 0.9; }

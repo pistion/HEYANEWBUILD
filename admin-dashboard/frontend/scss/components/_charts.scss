@@ -1,0 +1,33 @@
+// charts — moved from styles.css lines 2212-2243
+
+/* Sparkline */
+.spark { display: block; width: 100%; height: 36px; }
+.spark path.line { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.spark path.area { fill: var(--ink); opacity: 0.06; }
+.spark.orange path.line { stroke: var(--primary); }
+.spark.orange path.area { fill: var(--primary); }
+.spark.gold path.line { stroke: var(--gold); }
+.spark.gold path.area { fill: var(--gold); }
+
+/* Donut */
+.donut { display: grid; place-items: center; }
+
+/* Section title */
+.section-title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 24px 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title::after {
+  content: ""; flex: 1; height: 1px; background: var(--line);
+}
+
+/* DEI bars */
+.dei-row { display: grid; grid-template-columns: 110px 1fr auto; gap: 12px; align-items: center; font-size: var(--fs-base); }
+.dei-row .label { font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.dei-row .stack-bar { display: flex; height: 16px; border-radius: var(--radius-xs); overflow: hidden; background: var(--chip); }
+.dei-row .stack-bar > i { display: block; height: 100%; }

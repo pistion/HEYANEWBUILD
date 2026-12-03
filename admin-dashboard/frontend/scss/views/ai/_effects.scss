@@ -1,0 +1,665 @@
+// effects — moved from styles.css lines 1470-2133
+
+/* ── RoxanneAI — Typewriter streaming effect ────────────────────────── */
+
+.roxanne-stream {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.65;
+  font-size: var(--fs-base-lg);
+  color: inherit;
+}
+
+.roxanne-stream-text {
+  display: inline;
+}
+
+/* Blinking block cursor — gold, steps(1) so it snaps rather than fades */
+.roxanne-stream-cursor {
+  display: inline-block;
+  color: var(--gold, var(--c-accent));
+  font-size: 0.88em;
+  line-height: 1;
+  vertical-align: text-bottom;
+  margin-left: 1px;
+  animation: roxanne-cursor-blink 0.65s steps(1) infinite;
+  user-select: none;
+}
+
+@keyframes roxanne-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Light-mode cursor colour */
+.roxanne-ai-panel--light .roxanne-stream-cursor {
+  color: var(--c-accent-ink);
+}
+
+/* ── RoxanneAI — Drag & drop overlay ───────────────────────────────── */
+
+.roxanne-ai-panel.is-dragging {
+  outline: 2px dashed rgb(var(--c-accent-rgb) / 0.7);
+  outline-offset: -4px;
+}
+.roxanne-drop-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--c-navy-rgb) / 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.roxanne-drop-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-accent);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  animation: roxanne-drop-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes roxanne-drop-pulse {
+  from { opacity: 0.7; transform: scale(0.97); }
+  to   { opacity: 1;   transform: scale(1);    }
+}
+
+/* ── RoxanneAI — Header action buttons (export / clear) ────────────── */
+
+.roxanne-head-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: rgb(var(--c-white-rgb) / 0.4);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.roxanne-head-btn:hover {
+  background: rgb(var(--c-accent-rgb) / 0.12);
+  border-color: rgb(var(--c-accent-rgb) / 0.3);
+  color: var(--c-accent);
+}
+.roxanne-ai-panel--light .roxanne-head-btn {
+  color: rgb(var(--c-navy-rgb) / 0.35);
+}
+.roxanne-ai-panel--light .roxanne-head-btn:hover {
+  background: rgb(var(--c-navy-rgb) / 0.07);
+  border-color: rgb(var(--c-navy-rgb) / 0.2);
+  color: var(--c-accent-ink);
+}
+
+/* ── RoxanneAI — Message badge pills ───────────────────────────────── */
+
+.roxanne-msg-badge {
+  display: inline-block;
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: var(--radius-2xl);
+  line-height: 1.6;
+}
+.roxanne-msg-badge.is-error   { background: rgb(var(--c-danger-light-rgb) / 0.18); color: var(--c-danger-light); }
+.roxanne-msg-badge.is-success { background: rgb(var(--c-success-light-rgb) / 0.18);  color: var(--c-success-light); }
+.roxanne-msg-badge.is-warn    { background: rgb(var(--c-accent-rgb) / 0.18);  color: var(--c-accent); }
+.roxanne-msg-badge.is-muted   { background: rgb(var(--c-white-rgb) / 0.08); color: rgb(var(--c-white-rgb) / 0.45); }
+.roxanne-ai-panel--light .roxanne-msg-badge.is-muted { background: rgb(var(--c-black-rgb) / 0.06); color: rgb(var(--c-black-rgb) / 0.4); }
+
+/* ── RoxanneAI — Score widget ───────────────────────────────────────── */
+
+.roxanne-score-widget {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgb(var(--c-white-rgb) / 0.04);
+  border: 1px solid rgb(var(--c-white-rgb) / 0.08);
+  border-radius: var(--radius-md);
+}
+.roxanne-ai-panel--light .roxanne-score-widget {
+  background: rgb(var(--c-navy-rgb) / 0.04);
+  border-color: rgb(var(--c-navy-rgb) / 0.1);
+}
+.roxanne-score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 7px;
+}
+.roxanne-score-label {
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  opacity: 0.5;
+  font-weight: var(--fw-semibold);
+}
+.roxanne-score-value {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+}
+.roxanne-score-value span { font-size: var(--fs-sm); opacity: 0.55; font-weight: var(--fw-medium); }
+.roxanne-score-track {
+  height: 5px;
+  background: rgb(var(--c-white-rgb) / 0.1);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.roxanne-ai-panel--light .roxanne-score-track { background: rgb(var(--c-black-rgb) / 0.1); }
+.roxanne-score-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ── RoxanneAI — Message footer (timestamp + reactions) ─────────────── */
+
+.roxanne-msg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7px;
+  min-height: 20px;
+}
+.roxanne-msg-time {
+  font-size: var(--fs-2xs);
+  opacity: 0.35;
+  font-family: var(--font-mono, monospace);
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+.roxanne-reactions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.roxanne-ai-panel .ai-msg.bot:hover .roxanne-reactions {
+  opacity: 1;
+}
+.roxanne-reaction-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: var(--fs-base);
+  padding: 3px 6px;
+  border-radius: var(--radius-sm);
+  color: rgb(var(--c-white-rgb) / 0.35);
+  opacity: 0.7;
+  transition: opacity 0.15s, background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+.roxanne-reaction-btn:hover {
+  opacity: 1;
+  background: rgb(var(--c-white-rgb) / 0.07);
+  color: rgb(var(--c-white-rgb) / 0.7);
+}
+.roxanne-reaction-btn.is-active {
+  opacity: 1;
+  transform: scale(1.15);
+}
+.roxanne-reaction-btn.is-active.is-up {
+  color: var(--c-success-light);
+  background: rgb(var(--c-success-light-rgb) / 0.12);
+  border-color: rgb(var(--c-success-light-rgb) / 0.3);
+}
+.roxanne-reaction-btn.is-active.is-down {
+  color: var(--c-danger-light);
+  background: rgb(var(--c-danger-light-rgb) / 0.12);
+  border-color: rgb(var(--c-danger-light-rgb) / 0.3);
+}
+.roxanne-ai-panel--light .roxanne-reaction-btn {
+  color: rgb(var(--c-navy-rgb) / 0.3);
+}
+.roxanne-ai-panel--light .roxanne-reaction-btn:hover {
+  background: rgb(var(--c-black-rgb) / 0.05);
+  color: rgb(var(--c-navy-rgb) / 0.6);
+}
+
+/* ── RoxanneAI — Scroll-to-bottom button ───────────────────────────── */
+
+.roxanne-scroll-btn {
+  position: sticky;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  background: rgb(var(--c-navy-rgb) / 0.92);
+  border: 1px solid rgb(var(--c-accent-rgb) / 0.4);
+  border-radius: var(--radius-2xl);
+  color: var(--c-accent);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 12px rgb(var(--c-black-rgb) / 0.4);
+  margin: 0 auto;
+  white-space: nowrap;
+}
+.roxanne-scroll-btn:hover {
+  background: rgb(var(--c-accent-rgb) / 0.15);
+  box-shadow: 0 2px 16px rgb(var(--c-accent-rgb) / 0.2);
+}
+.roxanne-ai-panel--light .roxanne-scroll-btn {
+  background: rgb(var(--c-white-rgb) / 0.92);
+  color: var(--c-accent-ink);
+  border-color: rgb(var(--c-accent-ink-rgb) / 0.35);
+}
+
+/* ── RoxanneAI — Voice mic button active pulse ──────────────────────── */
+
+.roxanne-mic-active {
+  animation: roxanne-mic-pulse 1.2s ease-in-out infinite;
+}
+@keyframes roxanne-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--c-accent-rgb) / 0.5); }
+  50%       { box-shadow: 0 0 0 5px rgb(var(--c-accent-rgb) / 0); }
+}
+
+/* ── RoxanneAI — Smart glow on tool buttons ─────────────────────────── */
+
+.roxanne-tool-btn.is-glow {
+  color: var(--c-accent);
+  background: rgb(var(--c-accent-rgb) / 0.12);
+  border-color: rgb(var(--c-accent-rgb) / 0.35);
+}
+
+/* ── RoxanneAI — Generated image display ───────────────────────────── */
+
+.roxanne-img-result {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+}
+.roxanne-img-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 180px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid rgb(var(--c-accent-rgb) / 0.25);
+  background: var(--c-ink-warm);
+  box-shadow: 0 4px 20px rgb(var(--c-black-rgb) / 0.4);
+}
+.roxanne-img-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(110deg, transparent 0%, rgb(var(--c-accent-rgb) / 0.14) 48%, transparent 78%);
+  transform: translateX(-100%);
+}
+.roxanne-img-result.is-loading .roxanne-img-frame::before {
+  opacity: 1;
+  animation: roxanne-img-sheen 1.35s ease-in-out infinite;
+}
+.roxanne-img-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  cursor: zoom-in;
+}
+.roxanne-img-preview.is-loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+.roxanne-img-preview:hover {
+  transform: scale(1.015);
+}
+.roxanne-img-rendering {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: rgb(var(--c-white-rgb) / 0.74);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0;
+  background: rgb(var(--c-black-rgb) / 0.22);
+}
+.roxanne-img-loader {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--c-accent-rgb) / 0.18);
+  border-top-color: var(--c-accent);
+  animation: roxanne-img-spin 0.9s linear infinite;
+}
+.roxanne-img-error {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  color: rgb(var(--c-white-rgb) / 0.72);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+.roxanne-img-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  color: rgb(var(--c-accent-rgb) / 0.7);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.roxanne-img-open:hover {
+  color: var(--c-accent);
+}
+.roxanne-ai-panel--light .roxanne-img-frame {
+  background: var(--c-cream);
+  border-color: rgb(var(--c-accent-ink-rgb) / 0.24);
+  box-shadow: 0 4px 18px rgb(var(--c-umber-rgb) / 0.14);
+}
+.roxanne-ai-panel--light .roxanne-img-rendering {
+  color: rgb(var(--c-umber-rgb) / 0.72);
+  background: rgb(var(--c-white-rgb) / 0.48);
+}
+.roxanne-ai-panel--light .roxanne-img-loader {
+  border-color: rgb(var(--c-accent-ink-rgb) / 0.18);
+  border-top-color: var(--c-accent-ink);
+}
+.roxanne-ai-panel--light .roxanne-img-error {
+  color: rgb(var(--c-umber-rgb) / 0.72);
+}
+.roxanne-ai-panel--light .roxanne-img-open {
+  color: rgb(var(--c-accent-ink-rgb) / 0.6);
+}
+.roxanne-ai-panel--light .roxanne-img-open:hover {
+  color: var(--c-accent-ink);
+}
+
+/* ── RoxanneAI — Send button press animation ────────────────────────── */
+
+@keyframes roxanne-img-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes roxanne-img-sheen {
+  to { transform: translateX(100%); }
+}
+
+.btn-submit:active {
+  transform: scale(0.88) rotate(15deg);
+  transition: transform 0.12s ease;
+}
+
+/* ── RoxanneAI — Copy button on bot messages ────────────────────────── */
+
+/* Bot bubble needs relative so the button can anchor to it */
+.roxanne-ai-panel .ai-msg.bot {
+  position: relative;
+}
+
+.roxanne-msg-copy-btn {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: rgb(var(--c-white-rgb) / 0.25);
+  cursor: pointer;
+  /* hidden until hover */
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+/* Reveal on bubble hover */
+.roxanne-ai-panel .ai-msg.bot:hover .roxanne-msg-copy-btn {
+  opacity: 1;
+}
+
+/* Hover state on the button itself */
+.roxanne-msg-copy-btn:hover {
+  background: rgb(var(--c-accent-rgb) / 0.12);
+  border-color: rgb(var(--c-accent-rgb) / 0.3);
+  color: var(--c-accent);
+}
+
+/* Copied state — stays visible, gold */
+.roxanne-msg-copy-btn.is-copied {
+  opacity: 1;
+  color: var(--c-accent);
+  background: rgb(var(--c-accent-rgb) / 0.15);
+  border-color: rgb(var(--c-accent-rgb) / 0.35);
+}
+
+/* Light mode */
+.roxanne-ai-panel--light .roxanne-msg-copy-btn {
+  color: rgb(var(--c-navy-rgb) / 0.25);
+}
+.roxanne-ai-panel--light .roxanne-msg-copy-btn:hover {
+  background: rgb(var(--c-navy-rgb) / 0.07);
+  border-color: rgb(var(--c-navy-rgb) / 0.18);
+  color: var(--c-accent-ink);
+}
+.roxanne-ai-panel--light .roxanne-msg-copy-btn.is-copied {
+  color: var(--c-accent-ink);
+  background: rgb(var(--c-accent-ink-rgb) / 0.1);
+  border-color: rgb(var(--c-accent-ink-rgb) / 0.3);
+}
+
+.container_chat_bot {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 12px;
+  background: var(--c-ai-bg);
+}
+
+.container_chat_bot .container-chat-options {
+  position: relative;
+  display: flex;
+  background: linear-gradient(to bottom right, var(--c-slate), var(--c-ink-soft), var(--c-ink-soft), var(--c-ink-soft), var(--c-ink-soft));
+  border-radius: var(--radius-xl);
+  padding: 1.5px;
+  overflow: hidden;
+}
+
+.container_chat_bot .container-chat-options::after {
+  position: absolute;
+  content: "";
+  top: -10px;
+  left: -10px;
+  background: radial-gradient(ellipse at center, var(--c-white), rgb(var(--c-white-rgb) / 0.3), rgb(var(--c-white-rgb) / 0.1), rgb(var(--c-black-rgb) / 0), rgb(var(--c-black-rgb) / 0));
+  width: 30px;
+  height: 30px;
+  filter: blur(1px);
+}
+
+.container_chat_bot .container-chat-options .chat {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(var(--c-black-rgb) / 0.5);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  overflow: hidden;
+}
+
+.container_chat_bot .container-chat-options .chat .chat-bot {
+  position: relative;
+  display: flex;
+}
+
+.container_chat_bot .chat .chat-bot textarea {
+  background-color: transparent;
+  border-radius: var(--radius-xl);
+  border: none;
+  width: 100%;
+  min-height: 64px;
+  color: var(--c-white);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  padding: 12px;
+  resize: none;
+  outline: none;
+}
+
+.container_chat_bot .chat .chat-bot textarea::placeholder {
+  color: var(--c-grey-lighter);
+  transition: color 0.3s ease;
+}
+
+.container_chat_bot .chat .chat-bot textarea:focus::placeholder {
+  color: var(--c-grey);
+}
+
+.container_chat_bot .chat .options {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 10px;
+}
+
+.container_chat_bot .chat .options .btns-add {
+  display: flex;
+  gap: 8px;
+}
+
+.container_chat_bot .chat .options .btns-add button {
+  display: flex;
+  color: rgb(var(--c-white-rgb) / 0.28);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.container_chat_bot .chat .options .btns-add button:hover {
+  transform: translateY(-4px);
+  color: var(--c-white);
+}
+
+.container_chat_bot .chat .options .btn-submit {
+  display: flex;
+  padding: 2px;
+  background-image: linear-gradient(to top, var(--c-umber), var(--c-stone), var(--c-umber));
+  border-radius: var(--radius);
+  box-shadow: inset 0 6px 2px -4px rgb(var(--c-white-rgb) / 0.5);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.container_chat_bot .chat .options .btn-submit:disabled {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+.container_chat_bot .chat .options .btn-submit i {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  background: rgb(var(--c-black-rgb) / 0.1);
+  border-radius: var(--radius);
+  backdrop-filter: blur(3px);
+  color: var(--c-steel);
+}
+
+.container_chat_bot .chat .options .btn-submit svg {
+  transition: color 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+}
+
+.container_chat_bot .chat .options .btn-submit:hover svg {
+  color: var(--c-grey-lighter);
+  filter: drop-shadow(0 0 5px var(--c-white));
+}
+
+.container_chat_bot .chat .options .btn-submit:focus svg {
+  color: var(--c-grey-lighter);
+  filter: drop-shadow(0 0 5px var(--c-white));
+  transform: scale(1.2) rotate(45deg) translateX(-2px) translateY(1px);
+}
+
+.container_chat_bot .chat .options .btn-submit:active {
+  transform: scale(0.92);
+}
+
+.container_chat_bot .tags {
+  padding: 12px 0 2px;
+  display: flex;
+  color: var(--c-white);
+  font-size: var(--fs-2xs);
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.container_chat_bot .tags span {
+  padding: 4px 8px;
+  background-color: var(--c-ai-surface);
+  border: 1.5px solid var(--c-ink-soft);
+  border-radius: var(--radius);
+  cursor: pointer;
+  user-select: none;
+}
+
+.container_chat_bot.is-light {
+  background: var(--c-surface);
+}
+
+.container_chat_bot.is-light .container-chat-options {
+  background: linear-gradient(to bottom right, var(--c-sand), var(--c-white), var(--c-grey-lighter));
+}
+
+.container_chat_bot.is-light .container-chat-options .chat {
+  background-color: rgb(var(--c-white-rgb) / 0.92);
+}
+
+.container_chat_bot.is-light .chat .chat-bot textarea {
+  color: var(--ink);
+}
+
+.container_chat_bot.is-light .chat .chat-bot textarea::placeholder {
+  color: var(--muted);
+}
+
+.container_chat_bot.is-light .chat .options .btns-add button {
+  color: rgb(var(--c-ink-warm-rgb) / 0.45);
+}
+
+.container_chat_bot.is-light .tags {
+  color: var(--ink);
+}
+
+.container_chat_bot.is-light .tags span {
+  background: var(--c-white);
+  border-color: var(--line);
+}

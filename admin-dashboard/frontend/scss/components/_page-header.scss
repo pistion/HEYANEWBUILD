@@ -1,0 +1,29 @@
+// page-header — moved from styles.css lines 550-577
+
+/* Page header */
+.page {
+  padding: 24px 24px 64px;
+  max-width: 1480px;
+  margin: 0 auto;
+  width: 100%;
+}
+.page-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-8xl);
+  line-height: 1.05;
+  font-weight: var(--fw-regular);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.page-title em { color: var(--primary); font-style: italic; }
+.page-sub {
+  font-size: var(--fs-base);
+  color: var(--muted);
+  margin-top: 6px;
+  max-width: 64ch;
+}

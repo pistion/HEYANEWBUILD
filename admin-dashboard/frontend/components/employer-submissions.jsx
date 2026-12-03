@@ -142,7 +142,7 @@ function EmployerSubmissionDetails({ submission }) {
     ["Company career site URL", submission.careerSiteUrl]
   ];
   return (
-    <div className="card" style={{ margin: "8px 0", padding: 16, background: "rgba(255,255,255,0.72)" }}>
+    <div className="card" style={{ margin: "8px 0", padding: 16, background: "rgb(var(--c-white-rgb) / 0.72)" }}>
       <div className="grid cols-2" style={{ gap: 12 }}>
         {items.map(([label, value]) => (
           <div key={label}>

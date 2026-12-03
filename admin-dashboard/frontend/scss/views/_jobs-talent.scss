@@ -1,0 +1,79 @@
+// jobs-talent — moved from styles.css lines 2134-2211
+
+/* Job cards / req list */
+.req-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 200px 140px 120px 100px 80px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line-2);
+  font-size: var(--fs-base);
+}
+.req-row:hover { background: var(--c-cream); }
+.req-row .req-title { font-weight: var(--fw-semibold); }
+.req-row .req-meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+.req-row .stack-row { display: flex; }
+.req-row .stack-row .avatar { margin-left: -6px; border: 2px solid var(--paper); }
+.req-row .stack-row .avatar:first-child { margin-left: 0; }
+.req-row .stack-row .more { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); margin-left: 8px; }
+
+/* Talent pool */
+.talent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.talent-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative;
+}
+.talent-card__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+.talent-card__select-wrap {
+  min-width: 20px;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.talent-card .head { display: flex; align-items: center; gap: 10px; }
+.talent-card .name { font-weight: var(--fw-semibold); font-size: var(--fs-md); }
+.talent-card .title { font-size: var(--fs-sm); color: var(--muted); }
+.talent-card .body { font-size: var(--fs-sm); color: var(--muted); }
+.talent-card .skills { display: flex; flex-wrap: wrap; gap: 4px; }
+.talent-card .actions { display: flex; gap: 6px; margin-top: auto; }
+.talent-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bulk-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.talent-select {
+  position: static;
+  z-index: 2;
+  margin: 0;
+}
+.talent-card-actions {
+  position: static;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.talent-card:hover .talent-card-actions,
+.talent-card-actions:focus-within,
+.talent-card-actions:has(.menu) {
+  opacity: 1;
+  pointer-events: auto;
+}

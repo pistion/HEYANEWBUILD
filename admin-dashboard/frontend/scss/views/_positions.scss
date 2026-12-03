@@ -1,0 +1,213 @@
+// positions — moved from styles.css lines 2318-2528
+
+/* ===== Positions / Recruitment ===== */
+.eyebrow {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.status-draft     { background: var(--c-sand-light); color: var(--c-stone); border-color: var(--c-sand); }
+.status-ready     { background: var(--c-warning-soft); color: var(--c-accent-ink); border-color: var(--c-accent-pale); }
+.status-published { background: var(--c-success-soft); color: var(--c-success); border-color: var(--c-success-border); }
+.status-closed    { background: var(--c-sand); color: var(--c-ink-soft); border-color: var(--c-stone-light); }
+
+/* Applicant stage pills */
+.status-pill {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--chip);
+  color: var(--ink-2);
+}
+.stage-new         { background: var(--c-bg); color: var(--c-primary-2); }
+.stage-shortlisted { background: var(--c-warning-soft); color: var(--c-accent-ink); }
+.stage-interview   { background: var(--c-primary-tint); color: var(--c-primary-2); }
+.stage-offer       { background: var(--c-coral-soft); color: var(--c-danger); }
+.stage-hired       { background: var(--c-success-soft); color: var(--c-success); }
+.stage-rejected    { background: var(--c-danger-soft); color: var(--c-danger); }
+
+.stage-select {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+/* Filter chip row */
+.filter-row {
+  display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;
+  align-items: center;
+}
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.chip-btn:hover { background: var(--c-sand-light); }
+.chip-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip-btn.active .chip-count { background: rgb(var(--c-white-rgb) / 0.15); color: var(--paper); }
+.chip-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 16px;
+  padding: 0 6px;
+  background: var(--chip);
+  color: var(--muted);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+/* Positions table */
+.pos-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-base);
+}
+.pos-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: var(--fw-medium);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--c-cream);
+}
+.pos-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line-2);
+  vertical-align: middle;
+}
+.pos-table td:last-child {
+  position: relative;
+  z-index: 4;
+  overflow: visible;
+}
+.pos-table tr:last-child td { border-bottom: 0; }
+.pos-row {
+  position: relative;
+  cursor: pointer;
+}
+.pos-row:hover { background: var(--c-cream); }
+
+/* Progress bar */
+.progress-bar {
+  height: 6px;
+  background: var(--line-2);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--radius-pill);
+  transition: width 220ms ease;
+}
+
+/* Position detail layout */
+.pos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .pos-grid { grid-template-columns: 1fr; }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+/* Checklist */
+.check-list {
+  display: flex; flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--fs-base);
+}
+.check-item:hover { background: var(--c-cream); }
+.check-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--muted-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  flex-shrink: 0;
+  color: var(--paper);
+  transition: all 150ms;
+}
+.check-box.done {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Buttons disabled */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+/* Public preview card */
+.preview-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px 28px;
+  box-shadow: var(--shadow);
+}
+.preview-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+/* Row actions menu */
+.row-actions {
+  position: relative;
+  z-index: 20;
+  isolation: isolate;
+}

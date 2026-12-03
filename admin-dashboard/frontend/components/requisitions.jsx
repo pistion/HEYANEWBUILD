@@ -407,7 +407,7 @@ function RequisitionEdit({ positions, activePositionId, setActivePositionId, set
                 />
               </div>
               {jdError && (
-                <div style={{ gridColumn: "1 / -1", fontSize: 12, color: "var(--danger, #c00)", marginTop: 4 }}>
+                <div style={{ gridColumn: "1 / -1", fontSize: 12, color: "var(--danger, var(--c-danger-bright))", marginTop: 4 }}>
                   ⚠ {jdError}
                 </div>
               )}
@@ -480,7 +480,7 @@ function RequisitionEdit({ positions, activePositionId, setActivePositionId, set
               </div>
               <div style={{ marginTop: 14 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                  <label style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-2, #444)" }}>Additional links (social media, website, LinkedIn…)</label>
+                  <label style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-2, var(--c-ink-soft))" }}>Additional links (social media, website, LinkedIn…)</label>
                   <button type="button" className="btn ghost sm" onClick={() => update("externalLinks", [...(draft.externalLinks || []), { label: "", url: "" }])}>
                     + Add link
                   </button>
@@ -511,7 +511,7 @@ function RequisitionEdit({ positions, activePositionId, setActivePositionId, set
                         update("externalLinks", next);
                       }}
                     />
-                    <button type="button" className="btn ghost sm" style={{ color: "var(--danger, #c00)" }} onClick={() => {
+                    <button type="button" className="btn ghost sm" style={{ color: "var(--danger, var(--c-danger-bright))" }} onClick={() => {
                       const next = (draft.externalLinks || []).filter((_, idx) => idx !== i);
                       update("externalLinks", next);
                     }}>✕</button>
@@ -519,7 +519,7 @@ function RequisitionEdit({ positions, activePositionId, setActivePositionId, set
                 ))}
               </div>
               <div style={{ marginTop: 14 }}>
-                <div style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-2, #444)", marginBottom: 8 }}>Company branding</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-2, var(--c-ink-soft))", marginBottom: 8 }}>Company branding</div>
                 {!hasRealId && (
                   <p style={{ fontSize: 12, color: "var(--muted)", marginBottom: 8 }}>Save the draft first to upload logo and cover photo.</p>
                 )}
@@ -531,13 +531,13 @@ function RequisitionEdit({ positions, activePositionId, setActivePositionId, set
                         onClick={() => hasRealId && reqLogoInputRef.current && reqLogoInputRef.current.click()}
                         style={{ cursor: (!hasRealId || imgBusy.logo) ? "not-allowed" : "pointer", opacity: hasRealId ? 1 : 0.5, width: "100%" }}>
                         {logoPreview
-                          ? <img src={logoPreview} alt="Logo preview" style={{ maxHeight: 70, maxWidth: "100%", objectFit: "contain", borderRadius: 4 }} />
+                          ? <img src={logoPreview} alt="Logo preview" style={{ maxHeight: 70, maxWidth: "100%", objectFit: "contain", borderRadius: "var(--radius-xs)" }} />
                           : <span style={{ fontSize: 12, color: "var(--muted)" }}>{imgBusy.logo ? "Uploading…" : "Click to upload logo"}</span>}
                       </button>
                       <input ref={reqLogoInputRef} type="file" accept="image/jpeg,image/png,image/webp"
                         style={{ display: "none" }} onChange={e => handleReqImagePick(e, "company-logo")} />
                     </Field>
-                    {imgErr.logo && <p style={{ fontSize: 11, color: "var(--danger, #c00)", marginTop: 4 }}>{imgErr.logo}</p>}
+                    {imgErr.logo && <p style={{ fontSize: 11, color: "var(--danger, var(--c-danger-bright))", marginTop: 4 }}>{imgErr.logo}</p>}
                   </div>
                   <div>
                     <Field label="Cover photo (JPG, PNG, WEBP)">
@@ -546,13 +546,13 @@ function RequisitionEdit({ positions, activePositionId, setActivePositionId, set
                         onClick={() => hasRealId && reqCoverInputRef.current && reqCoverInputRef.current.click()}
                         style={{ cursor: (!hasRealId || imgBusy.cover) ? "not-allowed" : "pointer", opacity: hasRealId ? 1 : 0.5, width: "100%" }}>
                         {coverPreview
-                          ? <img src={coverPreview} alt="Cover preview" style={{ maxHeight: 70, maxWidth: "100%", objectFit: "cover", borderRadius: 4 }} />
+                          ? <img src={coverPreview} alt="Cover preview" style={{ maxHeight: 70, maxWidth: "100%", objectFit: "cover", borderRadius: "var(--radius-xs)" }} />
                           : <span style={{ fontSize: 12, color: "var(--muted)" }}>{imgBusy.cover ? "Uploading…" : "Click to upload cover"}</span>}
                       </button>
                       <input ref={reqCoverInputRef} type="file" accept="image/jpeg,image/png,image/webp"
                         style={{ display: "none" }} onChange={e => handleReqImagePick(e, "cover-photo")} />
                     </Field>
-                    {imgErr.cover && <p style={{ fontSize: 11, color: "var(--danger, #c00)", marginTop: 4 }}>{imgErr.cover}</p>}
+                    {imgErr.cover && <p style={{ fontSize: 11, color: "var(--danger, var(--c-danger-bright))", marginTop: 4 }}>{imgErr.cover}</p>}
                   </div>
                 </div>
               </div>

@@ -123,8 +123,8 @@ function PositionsList({ positions, applicants, setActivePositionId, setView, on
                   <td>
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                       {p.companyLogoUrl
-                        ? <img src={p.companyLogoUrl} alt="" style={{ width: 32, height: 32, objectFit: "contain", borderRadius: 4, background: "#f4f4f4", flexShrink: 0 }} />
-                        : <div style={{ width: 32, height: 32, borderRadius: 4, background: "var(--surface-2, #f0f0f0)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: "var(--muted)", flexShrink: 0 }}>
+                        ? <img src={p.companyLogoUrl} alt="" style={{ width: 32, height: 32, objectFit: "contain", borderRadius: "var(--radius-xs)", background: "var(--c-grey-lighter)", flexShrink: 0 }} />
+                        : <div style={{ width: 32, height: 32, borderRadius: "var(--radius-xs)", background: "var(--surface-2, var(--c-grey-lighter))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: "var(--muted)", flexShrink: 0 }}>
                             {(p.client || p.title || "?")[0].toUpperCase()}
                           </div>
                       }
@@ -398,12 +398,12 @@ function PositionDetail({ positions, applicants, activePositionId, setActivePosi
         <div className="card posting-role-card">
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
             {p.companyLogoUrl && (
-              <img src={p.companyLogoUrl} alt={p.client + " logo"} style={{ width: 48, height: 48, objectFit: "contain", borderRadius: 6, background: "#f4f4f4", border: "1px solid #eee", padding: 4 }} />
+              <img src={p.companyLogoUrl} alt={p.client + " logo"} style={{ width: 48, height: 48, objectFit: "contain", borderRadius: "var(--radius-sm)", background: "var(--c-grey-lighter)", border: "1px solid var(--c-code-ink)", padding: 4 }} />
             )}
             <div className="card-title">Posting details</div>
           </div>
           {p.coverPhotoUrl && (
-            <div style={{ marginBottom: 14, borderRadius: 8, overflow: "hidden", height: 120 }}>
+            <div style={{ marginBottom: 14, borderRadius: "var(--radius-md)", overflow: "hidden", height: 120 }}>
               <img src={p.coverPhotoUrl} alt="Cover photo" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
           )}
@@ -501,7 +501,7 @@ function PositionDetail({ positions, applicants, activePositionId, setActivePosi
                   <div className="mono" style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>{a.email || "no email"} · {a.cvName || "no CV"}</div>
                   {aiCard ? (
                     <>
-                      <div className="mono" style={{ fontSize: 11, fontWeight: 600, color: "var(--ink-2, #444)", marginTop: 5 }}>
+                      <div className="mono" style={{ fontSize: 11, fontWeight: 600, color: "var(--ink-2, var(--c-ink-soft))", marginTop: 5 }}>
                         AI doc score: {aiCard.score}/{aiCard.maxScore}
                       </div>
                       <div className="mono" style={{ fontSize: 10, color: "var(--muted)", marginTop: 2, fontStyle: "italic" }}>
@@ -509,7 +509,7 @@ function PositionDetail({ positions, applicants, activePositionId, setActivePosi
                       </div>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "3px 8px", marginTop: 5 }}>
                         {Object.entries(aiCard.criteria || {}).map(([key, val]) => (
-                          <span key={key} className="mono" style={{ fontSize: 10, color: val ? "var(--success, #2a7a2a)" : "var(--muted)" }}>
+                          <span key={key} className="mono" style={{ fontSize: 10, color: val ? "var(--success, var(--c-success))" : "var(--muted)" }}>
                             {val ? "✓" : "✗"} {AI_CRITERIA_LABELS[key] || key}
                           </span>
                         ))}
@@ -639,7 +639,7 @@ function FiltrationAnimation({ applicants, onRun, onDone }) {
         <div className="publish-eyebrow">AI Filtration</div>
         <div className="publish-title">Analyzing {applicants.length} applicant{applicants.length === 1 ? "" : "s"}</div>
         {failed ? (
-          <div style={{ color: "var(--error, #c00)", fontSize: 13, marginTop: 12 }}>
+          <div style={{ color: "var(--error, var(--c-danger-bright))", fontSize: 13, marginTop: 12 }}>
             AI filter failed. Please close this dialog and try again.
           </div>
         ) : (
@@ -794,7 +794,7 @@ function PositionEditModal({ position, onCancel, onSave }) {
           </div>
           <div style={{ marginTop: 14 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-              <label style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-2, #444)" }}>Additional links (social media, website, LinkedIn…)</label>
+              <label style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-2, var(--c-ink-soft))" }}>Additional links (social media, website, LinkedIn…)</label>
               <button type="button" className="btn ghost sm" onClick={() => update("externalLinks", [...(draft.externalLinks || []), { label: "", url: "" }])}>
                 + Add link
               </button>
@@ -825,7 +825,7 @@ function PositionEditModal({ position, onCancel, onSave }) {
                     update("externalLinks", next);
                   }}
                 />
-                <button type="button" className="btn ghost sm" style={{ color: "var(--danger, #c00)" }} onClick={() => {
+                <button type="button" className="btn ghost sm" style={{ color: "var(--danger, var(--c-danger-bright))" }} onClick={() => {
                   const next = (draft.externalLinks || []).filter((_, idx) => idx !== i);
                   update("externalLinks", next);
                 }}>✕</button>
@@ -842,13 +842,13 @@ function PositionEditModal({ position, onCancel, onSave }) {
                     onClick={() => logoInputRef.current && logoInputRef.current.click()}
                     style={{ cursor: imgBusy.logo ? "wait" : "pointer", width: "100%" }}>
                     {logoPreview
-                      ? <img src={logoPreview} alt="Company logo preview" style={{ maxHeight: 80, maxWidth: "100%", objectFit: "contain", borderRadius: 4 }} />
+                      ? <img src={logoPreview} alt="Company logo preview" style={{ maxHeight: 80, maxWidth: "100%", objectFit: "contain", borderRadius: "var(--radius-xs)" }} />
                       : <span style={{ fontSize: 12, color: "var(--muted)" }}>{imgBusy.logo ? "Uploading…" : "Click to upload logo"}</span>}
                   </button>
                   <input ref={logoInputRef} type="file" accept="image/jpeg,image/png,image/webp"
                     style={{ display: "none" }} onChange={e => handleImagePick(e, "company-logo")} />
                 </Field>
-                {imgErr.logo && <p style={{ fontSize: 11, color: "var(--danger, #c00)", marginTop: 4 }}>{imgErr.logo}</p>}
+                {imgErr.logo && <p style={{ fontSize: 11, color: "var(--danger, var(--c-danger-bright))", marginTop: 4 }}>{imgErr.logo}</p>}
               </div>
               <div>
                 <Field label="Cover photo (JPG, PNG, WEBP)">
@@ -856,13 +856,13 @@ function PositionEditModal({ position, onCancel, onSave }) {
                     onClick={() => coverInputRef.current && coverInputRef.current.click()}
                     style={{ cursor: imgBusy.cover ? "wait" : "pointer", width: "100%" }}>
                     {coverPreview
-                      ? <img src={coverPreview} alt="Cover photo preview" style={{ maxHeight: 80, maxWidth: "100%", objectFit: "cover", borderRadius: 4 }} />
+                      ? <img src={coverPreview} alt="Cover photo preview" style={{ maxHeight: 80, maxWidth: "100%", objectFit: "cover", borderRadius: "var(--radius-xs)" }} />
                       : <span style={{ fontSize: 12, color: "var(--muted)" }}>{imgBusy.cover ? "Uploading…" : "Click to upload cover photo"}</span>}
                   </button>
                   <input ref={coverInputRef} type="file" accept="image/jpeg,image/png,image/webp"
                     style={{ display: "none" }} onChange={e => handleImagePick(e, "cover-photo")} />
                 </Field>
-                {imgErr.cover && <p style={{ fontSize: 11, color: "var(--danger, #c00)", marginTop: 4 }}>{imgErr.cover}</p>}
+                {imgErr.cover && <p style={{ fontSize: 11, color: "var(--danger, var(--c-danger-bright))", marginTop: 4 }}>{imgErr.cover}</p>}
               </div>
             </div>
           </div>

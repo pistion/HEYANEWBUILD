@@ -1,0 +1,34 @@
+<%
+  // Inline SVG lockup: colour HEYA Talent Solutions logo with tagline (header).
+  const lid = (typeof logoId !== "undefined" && logoId) ? logoId : "logoc";
+%>
+<svg class="brand__logo brand__logo--color" xmlns="http://www.w3.org/2000/svg" viewBox="40 60 1920 520" role="img" aria-labelledby="<%= lid %>-title">
+  <title id="<%= lid %>-title">HEYA Talent Solutions: Talent, Workforce, Training, Mobilization</title>
+  <defs>
+    <linearGradient id="<%= lid %>-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1aa8ff"/><stop offset=".45" stop-color="#0b47b8"/><stop offset="1" stop-color="#0a1f63"/>
+    </linearGradient>
+    <linearGradient id="<%= lid %>-steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9dbdf"/><stop offset=".5" stop-color="#a7abb2"/><stop offset="1" stop-color="#eceef1"/>
+    </linearGradient>
+    <linearGradient id="<%= lid %>-silver" x1="150" y1="500" x2="720" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8e949c"/><stop offset=".45" stop-color="#f5f6f8"/><stop offset="1" stop-color="#b9bdc3"/>
+    </linearGradient>
+  </defs>
+  <rect x="220" y="72" width="168" height="493" fill="url(#<%= lid %>-blue)"/>
+  <rect x="518" y="72" width="147" height="116" fill="url(#<%= lid %>-steel)"/>
+  <rect x="518" y="250" width="147" height="315" fill="url(#<%= lid %>-blue)"/>
+  <rect x="388" y="250" width="130" height="150" fill="url(#<%= lid %>-blue)"/>
+  <path fill="#c8102e" d="M200 528Q20 470 215 312Q95 430 200 528Z"/>
+  <path fill="#fff" d="M130 520Q260 270 735 222Q330 400 130 520Z"/>
+  <path fill="url(#<%= lid %>-blue)" d="M232 368Q380 215 725 214Q430 240 232 368Z"/>
+  <path fill="url(#<%= lid %>-silver)" d="M145 492Q262 300 722 240Q330 375 145 492Z"/>
+  <path fill="#c8102e" d="M195 515Q330 335 722 244Q360 370 195 515Z"/>
+  <rect x="748" y="105" width="5" height="392" fill="#0d1f4f"/>
+  <g fill="#0d1f4f" font-family="Manrope, 'Arial Black', Arial, sans-serif">
+    <text x="800" y="340" font-size="300" font-weight="800" textLength="1112" lengthAdjust="spacingAndGlyphs">HEYA</text>
+    <text x="808" y="445" font-size="108" font-weight="700" textLength="1090" lengthAdjust="spacingAndGlyphs">TALENT SOLUTIONS</text>
+    <text x="745" y="556" font-size="42" font-weight="600" textLength="1160" lengthAdjust="spacing">TALENT <tspan fill="#c8102e">|</tspan> WORKFORCE <tspan fill="#c8102e">|</tspan> TRAINING <tspan fill="#c8102e">|</tspan> MOBILIZATION</text>
+  </g>
+  <path fill="#c8102e" d="M808 497Q1350 462 1892 497Q1350 474 808 497Z"/>
+</svg>

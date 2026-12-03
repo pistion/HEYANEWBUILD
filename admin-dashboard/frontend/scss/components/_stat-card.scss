@@ -1,0 +1,35 @@
+// stat-card — moved from styles.css lines 667-700
+
+/* Stat card */
+.stat .stat-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.stat .stat-value {
+  font-family: var(--font-display);
+  font-size: var(--fs-9xl);
+  line-height: 1;
+  margin-top: 8px;
+  letter-spacing: -0.02em;
+}
+.stat .stat-value .unit {
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  color: var(--muted);
+  margin-left: 4px;
+}
+.stat .stat-delta {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  margin-top: 8px;
+}
+.stat .stat-delta.up { color: var(--success); background: var(--success-soft); }
+.stat .stat-delta.down { color: var(--danger); background: var(--danger-soft); }
+.stat .stat-delta.flat { color: var(--muted); background: var(--chip); }
+.stat .stat-spark { margin-top: 12px; }

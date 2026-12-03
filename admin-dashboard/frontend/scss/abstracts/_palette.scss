@@ -1,0 +1,91 @@
+// =============================================================
+// COLOUR PALETTE — every colour the dashboard uses lives here.
+// Each entry becomes two CSS variables:
+//   --c-<name>       e.g. var(--c-primary)
+//   --c-<name>-rgb   e.g. rgb(var(--c-primary-rgb) / 0.12) for transparency
+// Change a value here and every screen that uses it follows.
+// =============================================================
+$palette: (
+  // Neutrals
+  "white": #ffffff,
+  "black": #000000,
+  "ink": #111111,
+  "ink-soft": #363636,
+  "ink-warm": #161513,
+  "umber": #29261b,
+  "grey": #6f6f6f,
+  "slate": #6b7280,
+  "slate-light": #94a3b8,
+  "steel": #8a98ad,
+  "grey-light": #e5e7eb,
+  "grey-lighter": #f3f4f6,
+  "stone": #6a6256,
+  "stone-light": #c9c0ad,
+  "sand": #e1d8c4,
+  "sand-light": #f1ebde,
+  "cream": #fbf7ec,
+  // Brand
+  "bg": #edf2fb,
+  "surface": #f8fbff,
+  "primary": #1b3a6b,
+  "primary-ink": #142d57,
+  "primary-2": #2c4a78,
+  "primary-soft": #dde8f8,
+  "primary-tint": #e3eaf5,
+  "primary-border": #c3d2e8,
+  "navy": #0a1e3d,
+  "navy-ink": #050f23,
+  // Accent
+  "accent": #d4af55,
+  "accent-strong": #b5922e,
+  "accent-ink": #8a6d15,
+  "accent-soft": #f4e8be,
+  "accent-pale": #f0d9a5,
+  // Success
+  "success": #2f6f4f,
+  "success-soft": #d8ebdf,
+  "success-border": #b9dac8,
+  "success-bright": #16a34a,
+  "success-vivid": #22c55e,
+  "success-light": #4ade80,
+  "success-wash": #dcfce7,
+  // Danger
+  "danger": #b04331,
+  "danger-soft": #f6dcd5,
+  "danger-bright": #dc2626,
+  "danger-vivid": #ef4444,
+  "danger-light": #f87171,
+  "danger-border": #fecaca,
+  // Warning
+  "warning": #d97706,
+  "warning-vivid": #f59e0b,
+  "warning-dark": #b45309,
+  "warning-ink": #92400e,
+  "warning-soft": #fef3c7,
+  "warning-light": #fcd34d,
+  "warning-wash": #fff7ed,
+  // Info
+  "info": #2c5d8a,
+  "info-soft": #d8e5f2,
+  "info-bright": #2563eb,
+  "info-vivid": #3b82f6,
+  // Extra hues
+  "coral": #d97757,
+  "coral-soft": #ffe6d9,
+  "peach": #f2b38d,
+  "cyan": #06b6d4,
+  "violet": #7c3aed,
+  "plum": #6a3a64,
+  "plum-soft": #efe2ec,
+  "teal": #0d9488,
+  "pink": #ec4899,
+  // AI panel
+  "ai-bg": #0a0b0d,
+  "ai-surface": #151a17,
+  "ai-green": #5fff9b,
+  "ai-green-pale": #98ffc0,
+  "ai-green-wash": #d9ffe2,
+  // Code
+  "code-bg": #0d1117,
+  "code-ink": #e6edf3,
+);

@@ -268,15 +268,15 @@ function OffersView({ applicants, positions, activePositionId, setActivePosition
 
 /* ── Report colour map ──────────────────────────────────────────────── */
 const RPT_COLORS = {
-  positions: { draft: "#94a3b8", ready: "#f59e0b", published: "#22c55e", closed: "#6b7280", screening: "#3b82f6" },
+  positions: { draft: themeColor("slate-light"), ready: themeColor("warning-vivid"), published: themeColor("success-vivid"), closed: themeColor("slate"), screening: themeColor("info-vivid") },
   stages: {
-    applied: "#3b82f6", screening: "#8b5cf6", screened: "#06b6d4",
-    shortlist_eligible: "#f59e0b", shortlisted: "#D4AF55",
-    interview: "#f97316", final_review: "#ec4899",
-    offer: "#0a1e3d", hired: "#22c55e",
-    not_shortlisted: "#94a3b8", rejected: "#ef4444", closed: "#6b7280"
+    applied: themeColor("info-vivid"), screening: themeColor("violet"), screened: themeColor("cyan"),
+    shortlist_eligible: themeColor("warning-vivid"), shortlisted: themeColor("accent"),
+    interview: themeColor("warning"), final_review: themeColor("pink"),
+    offer: themeColor("navy"), hired: themeColor("success-vivid"),
+    not_shortlisted: themeColor("slate-light"), rejected: themeColor("danger-vivid"), closed: themeColor("slate")
   },
-  offers: { pending: "#f59e0b", closed: "#22c55e", rejected: "#ef4444", deleted: "#94a3b8" }
+  offers: { pending: themeColor("warning-vivid"), closed: themeColor("success-vivid"), rejected: themeColor("danger-vivid"), deleted: themeColor("slate-light") }
 };
 
 
@@ -302,12 +302,12 @@ function triggerBlobDownload(blob, filename) {
 }
 
 const STAT_META = {
-  positions:  { icon: "fa-solid fa-layer-group",    iconBg: "#e8eef7", iconColor: "#0a1e3d", bar: "#0a1e3d" },
-  published:  { icon: "fa-solid fa-circle-check",   iconBg: "#dcfce7", iconColor: "#16a34a", bar: "#16a34a" },
-  applicants: { icon: "fa-solid fa-users",           iconBg: "#dbeafe", iconColor: "#2563eb", bar: "#2563eb" },
-  offers:     { icon: "fa-solid fa-envelope-open",   iconBg: "#fef3c7", iconColor: "#b45309", bar: "#D4AF55" },
-  hired:      { icon: "fa-solid fa-trophy",          iconBg: "#ccfbf1", iconColor: "#0d9488", bar: "#0d9488" },
-  duplicates: { icon: "fa-solid fa-triangle-exclamation", iconBg: "#fff7ed", iconColor: "#c2410c", bar: "#c2410c" },
+  positions:  { icon: "fa-solid fa-layer-group",    iconBg: themeColor("code-ink"), iconColor: themeColor("navy"), bar: themeColor("navy") },
+  published:  { icon: "fa-solid fa-circle-check",   iconBg: themeColor("success-wash"), iconColor: themeColor("success-bright"), bar: themeColor("success-bright") },
+  applicants: { icon: "fa-solid fa-users",           iconBg: themeColor("primary-soft"), iconColor: themeColor("info-bright"), bar: themeColor("info-bright") },
+  offers:     { icon: "fa-solid fa-envelope-open",   iconBg: themeColor("warning-soft"), iconColor: themeColor("warning-dark"), bar: themeColor("accent") },
+  hired:      { icon: "fa-solid fa-trophy",          iconBg: themeColor("success-wash"), iconColor: themeColor("teal"), bar: themeColor("teal") },
+  duplicates: { icon: "fa-solid fa-triangle-exclamation", iconBg: themeColor("warning-wash"), iconColor: themeColor("warning-dark"), bar: themeColor("warning-dark") },
 };
 
 /* ── Mini bar used inside analysis results ──────────────────────────── */
@@ -342,10 +342,10 @@ function AnalysisResult({ result }) {
                 <tbody>
                   {result.activeRows.map((r) => (
                     <tr key={r.stage}>
-                      <td><span className="analysis-stage-dot" style={{ background: "#2563eb" }}></span>{r.label}</td>
+                      <td><span className="analysis-stage-dot" style={{ background: "var(--c-info-bright)" }}></span>{r.label}</td>
                       <td className="analysis-num">{r.count}</td>
                       <td className="analysis-pct">{r.pct}%</td>
-                      <td style={{ width: 120 }}><MiniBar pct={r.pct} color="#2563eb" /></td>
+                      <td style={{ width: 120 }}><MiniBar pct={r.pct} color={themeColor("info-bright")} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -359,10 +359,10 @@ function AnalysisResult({ result }) {
                 <tbody>
                   {result.exitedRows.map((r) => (
                     <tr key={r.stage}>
-                      <td><span className="analysis-stage-dot" style={{ background: "#94a3b8" }}></span>{r.label}</td>
+                      <td><span className="analysis-stage-dot" style={{ background: "var(--c-slate-light)" }}></span>{r.label}</td>
                       <td className="analysis-num">{r.count}</td>
                       <td className="analysis-pct">{r.pct}%</td>
-                      <td style={{ width: 120 }}><MiniBar pct={r.pct} color="#94a3b8" /></td>
+                      <td style={{ width: 120 }}><MiniBar pct={r.pct} color={themeColor("slate-light")} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -384,8 +384,8 @@ function AnalysisResult({ result }) {
                   <td><span className="analysis-pos-title">{r.title}</span></td>
                   <td><span className={"status-badge status-" + (r.status || "draft")}>{r.status || "—"}</span></td>
                   <td className="analysis-num">{r.total}</td>
-                  <td className="analysis-num" style={{ color: r.offered > 0 ? "#D4AF55" : "var(--muted)" }}>{r.offered}</td>
-                  <td className="analysis-num" style={{ color: r.hired > 0 ? "#16a34a" : "var(--muted)" }}>{r.hired}</td>
+                  <td className="analysis-num" style={{ color: r.offered > 0 ? "var(--c-accent)" : "var(--muted)" }}>{r.offered}</td>
+                  <td className="analysis-num" style={{ color: r.hired > 0 ? "var(--c-success-bright)" : "var(--muted)" }}>{r.hired}</td>
                 </tr>
               ))}
             </tbody>
@@ -398,8 +398,8 @@ function AnalysisResult({ result }) {
         <div className="analysis-scores-wrap">
           <div className="analysis-score-kpis">
             <div className="analysis-score-kpi"><span className="analysis-score-kpi__val">{result.avg}</span><span className="analysis-score-kpi__lbl">Average</span></div>
-            <div className="analysis-score-kpi" style={{ color: "#16a34a" }}><span className="analysis-score-kpi__val">{result.max}</span><span className="analysis-score-kpi__lbl">Highest</span></div>
-            <div className="analysis-score-kpi" style={{ color: "#ef4444" }}><span className="analysis-score-kpi__val">{result.min}</span><span className="analysis-score-kpi__lbl">Lowest</span></div>
+            <div className="analysis-score-kpi" style={{ color: "var(--c-success-bright)" }}><span className="analysis-score-kpi__val">{result.max}</span><span className="analysis-score-kpi__lbl">Highest</span></div>
+            <div className="analysis-score-kpi" style={{ color: "var(--c-danger-vivid)" }}><span className="analysis-score-kpi__val">{result.min}</span><span className="analysis-score-kpi__lbl">Lowest</span></div>
             <div className="analysis-score-kpi"><span className="analysis-score-kpi__val">{result.total}</span><span className="analysis-score-kpi__lbl">Scored</span></div>
           </div>
           <div className="analysis-section-label" style={{ marginTop: 14 }}>Score distribution</div>
@@ -409,7 +409,7 @@ function AnalysisResult({ result }) {
                 <tr key={b.label}>
                   <td style={{ width: 90 }}>{b.label}</td>
                   <td className="analysis-num">{b.count}</td>
-                  <td><MiniBar pct={result.total > 0 ? Math.round((b.count / result.total) * 100) : 0} color="#D4AF55" /></td>
+                  <td><MiniBar pct={result.total > 0 ? Math.round((b.count / result.total) * 100) : 0} color={themeColor("accent")} /></td>
                 </tr>
               ))}
             </tbody>
@@ -438,14 +438,14 @@ function AnalysisResult({ result }) {
       {type === "offers" && (
         <div className="analysis-offers-wrap">
           <div className="analysis-score-kpis">
-            <div className="analysis-score-kpi" style={{ color: "#2563eb" }}><span className="analysis-score-kpi__val">{result.total}</span><span className="analysis-score-kpi__lbl">Total apps</span></div>
-            <div className="analysis-score-kpi" style={{ color: "#D4AF55" }}><span className="analysis-score-kpi__val">{result.withOffer}</span><span className="analysis-score-kpi__lbl">Reached offer</span></div>
-            <div className="analysis-score-kpi" style={{ color: "#16a34a" }}><span className="analysis-score-kpi__val">{result.hired}</span><span className="analysis-score-kpi__lbl">Hired</span></div>
+            <div className="analysis-score-kpi" style={{ color: "var(--c-info-bright)" }}><span className="analysis-score-kpi__val">{result.total}</span><span className="analysis-score-kpi__lbl">Total apps</span></div>
+            <div className="analysis-score-kpi" style={{ color: "var(--c-accent)" }}><span className="analysis-score-kpi__val">{result.withOffer}</span><span className="analysis-score-kpi__lbl">Reached offer</span></div>
+            <div className="analysis-score-kpi" style={{ color: "var(--c-success-bright)" }}><span className="analysis-score-kpi__val">{result.hired}</span><span className="analysis-score-kpi__lbl">Hired</span></div>
           </div>
           <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 10 }}>
             {[
-              { label: "Application → Offer rate", val: result.offerRate + "%", pct: result.offerRate, color: "#D4AF55" },
-              { label: "Offer → Hire rate",         val: result.hireRate + "%",  pct: result.hireRate,  color: "#16a34a" },
+              { label: "Application → Offer rate", val: result.offerRate + "%", pct: result.offerRate, color: themeColor("accent") },
+              { label: "Offer → Hire rate",         val: result.hireRate + "%",  pct: result.hireRate,  color: themeColor("success-bright") },
             ].map((row) => (
               <div key={row.label} style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <span style={{ width: 200, fontSize: 13, color: "var(--muted)" }}>{row.label}</span>
@@ -456,9 +456,9 @@ function AnalysisResult({ result }) {
             <div className="analysis-table-wrap" style={{ marginTop: 8 }}>
               <table className="analysis-table">
                 <tbody>
-                  <tr><td>Pending offers</td><td className="analysis-num" style={{ color: "#f59e0b" }}>{result.pendingOff}</td></tr>
-                  <tr><td>Closed offers</td><td className="analysis-num" style={{ color: "#16a34a" }}>{result.closedOff}</td></tr>
-                  <tr><td>Rejected offers</td><td className="analysis-num" style={{ color: "#ef4444" }}>{result.rejectedOff}</td></tr>
+                  <tr><td>Pending offers</td><td className="analysis-num" style={{ color: "var(--c-warning-vivid)" }}>{result.pendingOff}</td></tr>
+                  <tr><td>Closed offers</td><td className="analysis-num" style={{ color: "var(--c-success-bright)" }}>{result.closedOff}</td></tr>
+                  <tr><td>Rejected offers</td><td className="analysis-num" style={{ color: "var(--c-danger-vivid)" }}>{result.rejectedOff}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -477,7 +477,7 @@ function AnalysisResult({ result }) {
                   <td>{r.label}</td>
                   <td className="analysis-num">{r.count}</td>
                   <td className="analysis-pct">{r.pct}%</td>
-                  <td style={{ width: 120 }}><MiniBar pct={r.pct} color="#7c3aed" /></td>
+                  <td style={{ width: 120 }}><MiniBar pct={r.pct} color={themeColor("violet")} /></td>
                 </tr>
               ))}
             </tbody>
@@ -496,7 +496,7 @@ function AnalysisResult({ result }) {
                 <tr key={b.label}>
                   <td>{b.label}</td>
                   <td className="analysis-num">{b.count}</td>
-                  <td><MiniBar pct={result.total > 0 ? Math.round((b.count / result.total) * 100) : 0} color="#b45309" /></td>
+                  <td><MiniBar pct={result.total > 0 ? Math.round((b.count / result.total) * 100) : 0} color={themeColor("warning-dark")} /></td>
                 </tr>
               ))}
               {result.undated > 0 && (
@@ -580,8 +580,8 @@ function ReportsView({ positions, applicants }) {
   function initCharts() {
     if (!window.Chart) return;
     const chartDefaults = { responsive: true, maintainAspectRatio: false, animation: { duration: 700, easing: "easeInOutQuart" } };
-    const gridColor = "rgba(0,0,0,0.06)";
-    const fontColor = "#64748b";
+    const gridColor = themeColor("black", 0.06);
+    const fontColor = themeColor("slate");
 
     /* positions bar (horizontal) */
     if (posCanvasRef.current) {
@@ -594,7 +594,7 @@ function ReportsView({ positions, applicants }) {
           labels: all.map((s) => s.label),
           datasets: [{
             data: all.map((s) => s.count),
-            backgroundColor: all.map((s) => RPT_COLORS.positions[s.key] || "#94a3b8"),
+            backgroundColor: all.map((s) => RPT_COLORS.positions[s.key] || themeColor("slate-light")),
             borderRadius: 6, borderSkipped: false
           }]
         },
@@ -621,7 +621,7 @@ function ReportsView({ positions, applicants }) {
           labels: rows.map((s) => s.label),
           datasets: [{
             data: rows.map((s) => s.count),
-            backgroundColor: rows.map((s) => RPT_COLORS.stages[s.id] || "#94a3b8"),
+            backgroundColor: rows.map((s) => RPT_COLORS.stages[s.id] || themeColor("slate-light")),
             borderRadius: 6, borderSkipped: false
           }]
         },
@@ -648,10 +648,10 @@ function ReportsView({ positions, applicants }) {
           datasets: [{
             data: hasOffers ? offerSummary.map((s) => s.count) : [1],
             backgroundColor: hasOffers
-              ? offerSummary.map((s) => RPT_COLORS.offers[s.id] || "#94a3b8")
-              : ["#f1f5f9"],
+              ? offerSummary.map((s) => RPT_COLORS.offers[s.id] || themeColor("slate-light"))
+              : [themeColor("grey-lighter")],
             borderWidth: hasOffers ? 2 : 0,
-            borderColor: "#fff",
+            borderColor: themeColor("white"),
             hoverOffset: 6
           }]
         },
@@ -726,13 +726,13 @@ function ReportsView({ positions, applicants }) {
                 <div className="menu-item" style={{ fontWeight: 700, color: "var(--muted)", cursor: "default", fontSize: 11 }}>Choose dataset</div>
                 <div className="menu-sep" />
                 <button className="menu-item" type="button" onClick={() => downloadCSV("applicants")}>
-                  <i className="fa-solid fa-users" style={{ marginRight: 8, color: "#3b82f6" }}></i> Applicants CSV
+                  <i className="fa-solid fa-users" style={{ marginRight: 8, color: "var(--c-info-vivid)" }}></i> Applicants CSV
                 </button>
                 <button className="menu-item" type="button" onClick={() => downloadCSV("positions")}>
-                  <i className="fa-solid fa-briefcase" style={{ marginRight: 8, color: "#22c55e" }}></i> Positions CSV
+                  <i className="fa-solid fa-briefcase" style={{ marginRight: 8, color: "var(--c-success-vivid)" }}></i> Positions CSV
                 </button>
                 <button className="menu-item" type="button" onClick={() => downloadCSV("offers")}>
-                  <i className="fa-solid fa-envelope-open-text" style={{ marginRight: 8, color: "#D4AF55" }}></i> Offers CSV
+                  <i className="fa-solid fa-envelope-open-text" style={{ marginRight: 8, color: "var(--c-accent)" }}></i> Offers CSV
                 </button>
               </div>
             </>
@@ -866,7 +866,7 @@ function ReportsView({ positions, applicants }) {
               <div className="grid cols-2" style={{ gap: 16 }}>
                 <div className="card metrics-stat-card">
                   <div className="card-title" style={{ marginBottom: 14 }}>
-                    <i className="fa-solid fa-clock" style={{ marginRight: 8, color: "#0a1e3d" }}></i>
+                    <i className="fa-solid fa-clock" style={{ marginRight: 8, color: "var(--c-navy)" }}></i>
                     Time to Hire
                   </div>
                   {metrics.timeToHire.avgDaysOverall === null ? (
@@ -893,7 +893,7 @@ function ReportsView({ positions, applicants }) {
 
                 <div className="card metrics-stat-card">
                   <div className="card-title" style={{ marginBottom: 14 }}>
-                    <i className="fa-solid fa-envelope-open-text" style={{ marginRight: 8, color: "#D4AF55" }}></i>
+                    <i className="fa-solid fa-envelope-open-text" style={{ marginRight: 8, color: "var(--c-accent)" }}></i>
                     Offer Acceptance Rate
                   </div>
                   {metrics.offerAcceptance.total === 0 ? (
@@ -906,11 +906,11 @@ function ReportsView({ positions, applicants }) {
                       </div>
                       <div className="metrics-offer-row-grid">
                         {[
-                          { label: "Total offers", value: metrics.offerAcceptance.total,    color: "#0a1e3d" },
-                          { label: "Accepted",      value: metrics.offerAcceptance.accepted, color: "#16a34a" },
-                          { label: "Rejected",      value: metrics.offerAcceptance.rejected, color: "#dc2626" },
-                          { label: "Pending",       value: metrics.offerAcceptance.pending,  color: "#d97706" },
-                          { label: "Expired",       value: metrics.offerAcceptance.expired,  color: "#6b7280" },
+                          { label: "Total offers", value: metrics.offerAcceptance.total,    color: themeColor("navy") },
+                          { label: "Accepted",      value: metrics.offerAcceptance.accepted, color: themeColor("success-bright") },
+                          { label: "Rejected",      value: metrics.offerAcceptance.rejected, color: themeColor("danger-bright") },
+                          { label: "Pending",       value: metrics.offerAcceptance.pending,  color: themeColor("warning") },
+                          { label: "Expired",       value: metrics.offerAcceptance.expired,  color: themeColor("slate") },
                         ].map((item) => (
                           <div key={item.label} className="metrics-offer-row">
                             <span style={{ fontSize: 12, color: "var(--muted)" }}>{item.label}</span>
@@ -926,13 +926,13 @@ function ReportsView({ positions, applicants }) {
               {/* Row 2: Stage funnel */}
               <div className="card" style={{ marginTop: 16, padding: 20 }}>
                 <div className="card-title" style={{ marginBottom: 16 }}>
-                  <i className="fa-solid fa-filter" style={{ marginRight: 8, color: "#2563eb" }}></i>
+                  <i className="fa-solid fa-filter" style={{ marginRight: 8, color: "var(--c-info-bright)" }}></i>
                   Pipeline Funnel — Stage Conversion
                 </div>
                 <div className="metrics-funnel">
                   {metrics.stageFunnel.map((step, idx) => {
-                    const FUNNEL_COLORS = { new: "#6c757d", screening: "#0a1e3d", shortlisted: "#0a7aff", interview: "#7c3aed", offer: "#D4AF55", hired: "#16a34a" };
-                    const color = FUNNEL_COLORS[step.stage] || "#94a3b8";
+                    const FUNNEL_COLORS = { new: themeColor("slate"), screening: themeColor("navy"), shortlisted: themeColor("info-vivid"), interview: themeColor("violet"), offer: themeColor("accent"), hired: themeColor("success-bright") };
+                    const color = FUNNEL_COLORS[step.stage] || themeColor("slate-light");
                     const maxCount = Math.max(...metrics.stageFunnel.map((s) => s.count), 1);
                     const barPct = maxCount > 0 ? Math.round((step.count / maxCount) * 100) : 0;
                     return (
@@ -942,14 +942,14 @@ function ReportsView({ positions, applicants }) {
                           <span className="mono" style={{ fontSize: 12, color: "var(--muted)" }}>
                             {step.count}
                             {step.conversionPct !== null && (
-                              <span style={{ marginLeft: 8, color: step.conversionPct >= 50 ? "#16a34a" : "#dc2626" }}>
+                              <span style={{ marginLeft: 8, color: step.conversionPct >= 50 ? "var(--c-success-bright)" : "var(--c-danger-bright)" }}>
                                 ↓ {step.conversionPct}%
                               </span>
                             )}
                           </span>
                         </div>
-                        <div style={{ height: 8, borderRadius: 4, background: "var(--line)", overflow: "hidden" }}>
-                          <div style={{ height: "100%", width: `${barPct}%`, background: color, borderRadius: 4, transition: "width 0.5s ease" }} />
+                        <div style={{ height: 8, borderRadius: "var(--radius-xs)", background: "var(--line)", overflow: "hidden" }}>
+                          <div style={{ height: "100%", width: `${barPct}%`, background: color, borderRadius: "var(--radius-xs)", transition: "width 0.5s ease" }} />
                         </div>
                       </div>
                     );
@@ -960,7 +960,7 @@ function ReportsView({ positions, applicants }) {
               {/* Row 3: Rejection reasons */}
               <div className="card" style={{ marginTop: 16, padding: 20 }}>
                 <div className="card-title" style={{ marginBottom: 14 }}>
-                  <i className="fa-solid fa-ban" style={{ marginRight: 8, color: "#dc2626" }}></i>
+                  <i className="fa-solid fa-ban" style={{ marginRight: 8, color: "var(--c-danger-bright)" }}></i>
                   Rejection Reason Breakdown
                 </div>
                 {metrics.rejectionBreakdown.length === 0 ? (
@@ -975,8 +975,8 @@ function ReportsView({ positions, applicants }) {
                             <span style={{ fontSize: 12, color: "var(--ink-2)" }}>{row.reason}</span>
                             <span className="mono" style={{ fontSize: 12, color: "var(--muted)" }}>{row.count}</span>
                           </div>
-                          <div style={{ height: 6, borderRadius: 3, background: "var(--line)", overflow: "hidden" }}>
-                            <div style={{ height: "100%", width: `${Math.round((row.count / maxCount) * 100)}%`, background: "#dc2626", borderRadius: 3, opacity: 0.7 + (0.3 * (row.count / maxCount)) }} />
+                          <div style={{ height: 6, borderRadius: "var(--radius-xs)", background: "var(--line)", overflow: "hidden" }}>
+                            <div style={{ height: "100%", width: `${Math.round((row.count / maxCount) * 100)}%`, background: "var(--c-danger-bright)", borderRadius: "var(--radius-xs)", opacity: 0.7 + (0.3 * (row.count / maxCount)) }} />
                           </div>
                         </div>
                       ));
@@ -1002,42 +1002,42 @@ function ReportsView({ positions, applicants }) {
             {
               type: "funnel",
               icon: "fa-solid fa-filter",
-              iconColor: "#2563eb",
+              iconColor: themeColor("info-bright"),
               title: "Pipeline Funnel",
               description: "How many applicants sit at each recruitment stage right now, and what percentage of the total they represent.",
             },
             {
               type: "positions",
               icon: "fa-solid fa-briefcase",
-              iconColor: "#0d9488",
+              iconColor: themeColor("teal"),
               title: "Positions by Applicants",
               description: "Which open positions are receiving the most applications, including how many reached offer or hire stage.",
             },
             {
               type: "scores",
               icon: "fa-solid fa-star-half-stroke",
-              iconColor: "#D4AF55",
+              iconColor: themeColor("accent"),
               title: "Score Breakdown",
               description: "Average, highest and lowest screening scores across all applicants, plus the top 5 highest scorers.",
             },
             {
               type: "offers",
               icon: "fa-solid fa-envelope-open-text",
-              iconColor: "#16a34a",
+              iconColor: themeColor("success-bright"),
               title: "Offer Conversion",
               description: "What percentage of applicants reached the offer stage and how many ultimately converted to a hire.",
             },
             {
               type: "documents",
               icon: "fa-solid fa-file-lines",
-              iconColor: "#7c3aed",
+              iconColor: themeColor("violet"),
               title: "Document Completeness",
               description: "How many applicants submitted a CV, cover letter, or both — shows how complete the applicant pool is.",
             },
             {
               type: "activity",
               icon: "fa-solid fa-clock-rotate-left",
-              iconColor: "#b45309",
+              iconColor: themeColor("warning-dark"),
               title: "Recent Activity",
               description: "Application volume grouped by how recently they were submitted — last 7, 14, 30 and 60 days.",
             },
@@ -1182,7 +1182,8 @@ function normalizeSettingsDraft(settings) {
     preferences: {
       defaultView: preferences.defaultView || "dashboard",
       density: preferences.density || "balanced",
-      accent: preferences.accent || "orange"
+      accent: preferences.accent || "orange",
+      theme: preferences.theme || "studio"
     },
     plugins: {
       aiAssistant: Boolean(safeSettings.plugins?.aiAssistant),
@@ -1441,7 +1442,8 @@ function SettingsView({ settings, onSaveSettings }) {
           displayPreferences: {
             defaultView: draft.preferences.defaultView,
             density: draft.preferences.density,
-            accent: draft.preferences.accent
+            accent: draft.preferences.accent,
+            theme: draft.preferences.theme
           }
         },
         profile: draft.profile,
@@ -1597,6 +1599,16 @@ function SettingsView({ settings, onSaveSettings }) {
                       </select>
                     </label>
                     <label className="settings-field">
+                      <span className="mono eyebrow">Theme</span>
+                      <select className="ifield" value={draft.preferences.theme || "studio"} onChange={(event) => {
+                        updatePreferences("theme", event.target.value);
+                        document.documentElement.dataset.theme = event.target.value;
+                      }}>
+                        <option value="studio">Studio Light</option>
+                        <option value="heya-classic">HEYA Classic</option>
+                      </select>
+                    </label>
+                    <label className="settings-field">
                       <span className="mono eyebrow">Accent theme</span>
                       <select className="ifield" value={draft.preferences.accent} onChange={(event) => updatePreferences("accent", event.target.value)}>
                         <option value="orange">Orange</option>
@@ -1621,6 +1633,7 @@ function SettingsView({ settings, onSaveSettings }) {
                     <span className="tag orange">Default: {draft.preferences.defaultView}</span>
                     <span className="tag">{draft.preferences.density}</span>
                     <span className="tag gold">{draft.preferences.accent}</span>
+                    <span className="tag">{draft.preferences.theme === "heya-classic" ? "HEYA Classic" : "Studio Light"}</span>
                   </div>
                 </div>
               </div>

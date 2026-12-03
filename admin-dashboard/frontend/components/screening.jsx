@@ -843,7 +843,7 @@ function AdvancedScreeningPosition({ p, applicants, backToList, openCriteria, op
                   <div className="stack" style={{ gap: 10 }}>
                     {tieBreakerCandidates.length === 0 && <div style={{ color: "var(--muted)" }}>No tied or near-tied applicants need a tie-breaker.</div>}
                     {tieBreakerCandidates.map((item) => (
-                      <div key={item.id} style={{ border: "1px solid var(--line-2)", borderRadius: 12, padding: 12 }}>
+                      <div key={item.id} style={{ border: "1px solid var(--line-2)", borderRadius: "var(--radius-lg)", padding: 12 }}>
                         <div className="spread" style={{ gap: 12, alignItems: "start" }}>
                           <div>
                             <div style={{ fontWeight: 600 }}>{item.name || "Unnamed applicant"}</div>
@@ -946,7 +946,7 @@ function ScreeningShortlistConfirmModal({ position, shortlistedApplicants, nonSh
               <div className="stack" style={{ gap: 10 }}>
                 {shortlistedApplicants.length === 0 && <div style={{ color: "var(--muted)" }}>No applicants selected yet.</div>}
                 {shortlistedApplicants.map((applicant) => (
-                  <div key={applicant.id} style={{ border: "1px solid var(--line-2)", borderRadius: 12, padding: 12 }}>
+                  <div key={applicant.id} style={{ border: "1px solid var(--line-2)", borderRadius: "var(--radius-lg)", padding: 12 }}>
                     <div style={{ fontWeight: 600 }}>{applicant.name}</div>
                     <div className="mono" style={{ fontSize: 11, color: "var(--muted)", marginTop: 4 }}>
                       Score {Number(applicant.screening?.screeningScore || 0).toFixed(1)}
@@ -971,7 +971,7 @@ function ScreeningShortlistConfirmModal({ position, shortlistedApplicants, nonSh
               <div className="stack" style={{ gap: 10 }}>
                 {nonShortlistedApplicants.length === 0 && <div style={{ color: "var(--muted)" }}>No remaining applicants.</div>}
                 {nonShortlistedApplicants.map((applicant) => (
-                  <div key={applicant.id} style={{ border: "1px solid var(--line-2)", borderRadius: 12, padding: 12 }}>
+                  <div key={applicant.id} style={{ border: "1px solid var(--line-2)", borderRadius: "var(--radius-lg)", padding: 12 }}>
                     <div style={{ fontWeight: 600 }}>{applicant.name}</div>
                     <div className="mono" style={{ fontSize: 11, color: "var(--muted)", marginTop: 4 }}>
                       Score {Number(applicant.screening?.screeningScore || 0).toFixed(1)}
@@ -1323,8 +1323,8 @@ function ApplicantScreening({ p, a, applicants, setApplicants, backToPosition, f
                     <div style={{ fontSize: 13, fontWeight: 500 }}>{item.label}</div>
                     <div className="mono" style={{ fontSize: 11, color: "var(--muted)" }}>{item.score === null ? "â€”" : `${item.score} / ${item.max}`}</div>
                   </div>
-                  <div style={{ height: 9, borderRadius: 999, background: "rgba(15, 23, 42, 0.08)", overflow: "hidden" }}>
-                    <div style={{ width: `${item.pct}%`, height: "100%", borderRadius: 999, background: item.pct >= 80 ? "var(--success)" : item.pct >= 50 ? "var(--accent-2)" : "#d97706" }} />
+                  <div style={{ height: 9, borderRadius: "var(--radius-pill)", background: "rgb(var(--c-navy-ink-rgb) / 0.08)", overflow: "hidden" }}>
+                    <div style={{ width: `${item.pct}%`, height: "100%", borderRadius: "var(--radius-pill)", background: item.pct >= 80 ? "var(--success)" : item.pct >= 50 ? "var(--accent-2)" : "var(--c-warning)" }} />
                   </div>
                 </div>
               ))}

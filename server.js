@@ -8,6 +8,8 @@ import { fileURLToPath } from "url";
 import fs from "fs";
 import { ZipArchive } from "archiver";
 import OpenAI from "openai";
+import { transformSync as esbuildTransformSync } from "esbuild";
+import { compile as sassCompile } from "sass";
 
 import { dbOps } from "./db.js";
 import { accountSettingsController } from "./controllers/accountSettingsController.js";
@@ -366,7 +368,7 @@ app.get("/health", (_req, res) => {
 const cleanText = (value) => String(value || "").replace(/\s+/g, " ").trim();
 const cleanMultiline = (value) => String(value || "").replace(/[\r\n]+/g, '\n').trim();
 const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-const missing = (fields, body) => fields.filter((field) => !cleanText(body[field]));
+const missing = (fields, body) => fields.filter((field) => !cleanText(body?.[field]));
 const requestMeta = (req) => ({
   sourcePath: req.get("referer") || req.originalUrl,
   ipAddress: req.ip || req.socket?.remoteAddress || null,
@@ -2021,6 +2023,29 @@ ${text}`
   regexFill(/(?:salary|package|remuneration|pay)\s*[:\-]\s*([^\n\r]{2,80})/i, "salaryRange");
   regexFill(/(?:closing\s+date|deadline|applications\s+close)\s*[:\-]\s*([^\n\r]{2,40})/i, "closingDate");
   regexFill(/(?:contact\s+person|contact|hiring\s+manager)\s*[:\-]\s*([^\n\r]{2,80})/i, "contactPerson");
+
+  // Section fallback: a heading on its own line, followed by its paragraph or bullet points
+  const sectionDefs = [
+    ["description", "about\\s+the\\s+(?:role|position|job)|role\\s+(?:overview|summary)|job\\s+(?:summary|description|purpose)|position\\s+summary", false],
+    ["responsibilities", "key\\s+responsibilities|(?:duties\\s+and\\s+)?responsibilities|duties|what\\s+you['’]ll\\s+do", true],
+    ["requirements", "qualifications(?:\\s+(?:and|&)\\s+experience)?|requirements|skills\\s+(?:and|&)\\s+experience|selection\\s+criteria", true],
+    ["companyDescription", "about\\s+(?:us|the\\s+company|the\\s+organi[sz]ation)|company\\s+(?:overview|profile)", false]
+  ];
+  const hits = [];
+  sectionDefs.forEach(([key, pattern, isList]) => {
+    const re = new RegExp(`^[ \\t]*(?:${pattern})[ \\t]*:?[ \\t]*$`, "gim");
+    const m = re.exec(text);
+    if (m) hits.push({ key, isList, start: m.index, end: m.index + m[0].length });
+  });
+  hits.sort((a, b) => a.start - b.start);
+  hits.forEach((hit, i) => {
+    if (fields[hit.key]) return;
+    const body = text.slice(hit.end, i + 1 < hits.length ? hits[i + 1].start : undefined);
+    const lines = body.split(/\r?\n/)
+      .map((l) => l.replace(/^\s*(?:[•●▪◦‣\-*–]|\d+[.)])\s*/, "").trim())
+      .filter(Boolean);
+    if (lines.length) fields[hit.key] = hit.isList ? lines.join("\n") : lines.join(" ");
+  });
   return fields;
 }
 
@@ -3530,6 +3555,11 @@ app.get("/api/admin/notifications/recent", requireDashboardAuth, (req, res) => {
   });
 });
 
+app.post("/api/admin/notifications/read-all", requireDashboardAuth, (_req, res) => {
+  const updated = careersDb.markAllDashboardNotificationsRead();
+  res.json({ ok: true, updated, summary: careersDb.getDashboardNotificationSummary() });
+});
+
 app.post("/api/admin/notifications/:id/read", requireDashboardAuth, (req, res) => {
   const notification = careersDb.markDashboardNotificationRead(Number(req.params.id));
   if (!notification) {
@@ -4248,35 +4278,119 @@ app.get(/^\/admin-dashboard$/, requireDashboardAuth, (_req, res) => {
   res.redirect(302, "/admin-dashboard/");
 });
 
-app.get(/^\/dashboard\/$/, requireDashboardAuth, (_req, res) => {
-  res.sendFile(path.join(dashboardFrontendPath, "index.html"));
+// ----- Dashboard asset pipeline -----
+// The dashboard is written in JSX. Instead of shipping Babel to the browser (slow: ~6s of
+// in-page compiling), JSX is compiled here once per file change with esbuild and cached.
+const dashboardScriptCache = new Map();
+const compileDashboardScript = (assetPath) => {
+  const { mtimeMs } = fs.statSync(assetPath);
+  const cached = dashboardScriptCache.get(assetPath);
+  if (cached && cached.mtimeMs === mtimeMs) return cached.code;
+  const source = fs.readFileSync(assetPath, "utf8");
+  const { code } = esbuildTransformSync(source, {
+    loader: "jsx",
+    jsx: "transform",
+    target: "es2020",
+    minify: isProduction,
+    sourcefile: path.basename(assetPath)
+  });
+  dashboardScriptCache.set(assetPath, { mtimeMs, code });
+  return code;
+};
+
+// Dashboard styles are written in SCSS (admin-dashboard/frontend/scss) and served as
+// /dashboard-assets/styles.css. Recompiled only when an .scss file changes.
+const dashboardScssDir = path.join(dashboardFrontendPath, "scss");
+let dashboardStylesCache = null;
+const getScssStamp = () => {
+  let latest = 0;
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else latest = Math.max(latest, fs.statSync(full).mtimeMs);
+    }
+  };
+  walk(dashboardScssDir);
+  return latest;
+};
+const compileDashboardStyles = () => {
+  const stamp = getScssStamp();
+  if (dashboardStylesCache && dashboardStylesCache.stamp === stamp) return dashboardStylesCache.css;
+  const { css } = sassCompile(path.join(dashboardScssDir, "main.scss"), {
+    style: isProduction ? "compressed" : "expanded"
+  });
+  dashboardStylesCache = { stamp, css };
+  return css;
+};
+// Warm the cache at startup so the first dashboard visit isn't kept waiting.
+setImmediate(() => {
+  try { compileDashboardStyles(); } catch (err) { console.error("[dashboard] SCSS compile failed:", err?.message || err); }
 });
 
-app.get(/^\/admin-dashboard\/$/, requireDashboardAuth, (_req, res) => {
-  res.sendFile(path.join(dashboardFrontendPath, "index.html"));
-});
+// Version tag for dashboard asset URLs: changes whenever any frontend file changes.
+const getDashboardAssetVersion = () => {
+  const hash = crypto.createHash("sha1");
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else hash.update(`${full}:${fs.statSync(full).mtimeMs}`);
+    }
+  };
+  walk(dashboardFrontendPath);
+  return hash.digest("hex").slice(0, 12);
+};
 
-app.get(/^\/dashboard\/.+$/, requireDashboardAuth, (_req, res) => {
-  res.sendFile(path.join(dashboardFrontendPath, "index.html"));
-});
+const sendDashboardIndex = (_req, res) => {
+  const version = getDashboardAssetVersion();
+  const html = fs.readFileSync(path.join(dashboardFrontendPath, "index.html"), "utf8")
+    .replace(/(["'])\/dashboard-assets\/([^"'?]+)(?:\?[^"']*)?\1/g, `$1/dashboard-assets/$2?v=${version}$1`);
+  res.type("text/html").send(html);
+};
 
-app.get(/^\/admin-dashboard\/.+$/, requireDashboardAuth, (_req, res) => {
-  res.sendFile(path.join(dashboardFrontendPath, "index.html"));
-});
+app.get(/^\/dashboard\/$/, requireDashboardAuth, sendDashboardIndex);
+app.get(/^\/admin-dashboard\/$/, requireDashboardAuth, sendDashboardIndex);
+app.get(/^\/dashboard\/.+$/, requireDashboardAuth, sendDashboardIndex);
+app.get(/^\/admin-dashboard\/.+$/, requireDashboardAuth, sendDashboardIndex);
 
 app.use("/dashboard-assets", requireDashboardAuth, (req, res, next) => {
   const relativePath = req.path
     .replace(/^\/dashboard-assets\/?/, "")
     .replace(/^\/+/, "");
+  if (relativePath === "styles.css") {
+    if (req.query.v) {
+      res.set("Cache-Control", "private, max-age=31536000, immutable");
+      res.removeHeader("Pragma");
+      res.removeHeader("Expires");
+    }
+    try {
+      return res.type("text/css").send(compileDashboardStyles());
+    } catch (err) {
+      console.error("[dashboard] SCSS compile failed:", err?.message || err);
+      return res.status(500).type("text/plain").send("Dashboard styles failed to compile.");
+    }
+  }
   const assetPath = safeDashboardFile(dashboardFrontendPath, relativePath);
   if (!assetPath || !fs.existsSync(assetPath) || fs.statSync(assetPath).isDirectory()) {
     return res.status(404).type("text/plain").send("Dashboard asset not found.");
+  }
+  // Versioned URLs (?v=<dashboardAssetVersion>) never change content, so let the browser keep them.
+  if (req.query.v) {
+    res.set("Cache-Control", "private, max-age=31536000, immutable");
+    res.removeHeader("Pragma");
+    res.removeHeader("Expires");
   }
   if (assetPath.endsWith(".css")) {
     return res.type("text/css").send(fs.readFileSync(assetPath, "utf8"));
   }
   if (assetPath.endsWith(".js") || assetPath.endsWith(".jsx")) {
-    return res.type("text/javascript").send(fs.readFileSync(assetPath, "utf8"));
+    try {
+      return res.type("text/javascript").send(compileDashboardScript(assetPath));
+    } catch (err) {
+      console.error(`[dashboard] Failed to compile ${relativePath}:`, err?.message || err);
+      return res.status(500).type("text/plain").send("Dashboard script failed to compile.");
+    }
   }
   return res.sendFile(assetPath);
 });

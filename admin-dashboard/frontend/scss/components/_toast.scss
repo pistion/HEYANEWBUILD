@@ -1,0 +1,38 @@
+// toast — moved from styles.css lines 2677-2713
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-size: var(--fs-base);
+  box-shadow: var(--shadow);
+  z-index: 30;
+}
+.toast.is-success {
+  background: var(--success);
+  color: var(--c-white);
+}
+.toast.is-error {
+  background: var(--danger);
+  color: var(--c-white);
+}
+
+/* Stat clickable */
+.card.clickable { cursor: pointer; transition: transform 120ms, box-shadow 120ms; }
+.card.clickable:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+
+/* List row */
+.list-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-2);
+  cursor: pointer;
+}
+.list-row:last-child { border-bottom: 0; }
+.list-row:hover { background: var(--c-cream); margin: 0 -10px; padding: 12px 10px; border-radius: var(--radius-sm); }

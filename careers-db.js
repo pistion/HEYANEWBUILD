@@ -1573,6 +1573,16 @@ const deleteDashboardNotification = (id) => {
   return current;
 };
 
+const markAllDashboardNotificationsRead = () => {
+  const now = nowIso();
+  const result = db.prepare(`
+    UPDATE career_notifications
+    SET status = 'read', read_at = ?, updated_at = ?
+    WHERE status = 'unread'
+  `).run(now, now);
+  return result.changes;
+};
+
 const deleteNotificationsFor = (relatedType, relatedId) => {
   db.prepare("DELETE FROM career_notifications WHERE related_type = ? AND related_id = ?")
     .run(cleanText(relatedType), String(relatedId));
@@ -2384,7 +2394,16 @@ const createJobApplication = (jobPostingId, data = {}) => {
     WHERE id = ?
   `).run(cvFileId, coverLetterFileId, idPhotoFileId, nowIso(), applicationId);
 
-  return getAdminApplication(applicationId);
+  const application = getAdminApplication(applicationId);
+  createDashboardNotification({
+    type: "application",
+    title: "New applicant",
+    detail: `${application?.fullName || "A candidate"} applied for ${application?.positionTitle || "a vacancy"}.`,
+    tone: "urgent",
+    relatedType: "application",
+    relatedId: applicationId
+  });
+  return application;
 };
 
 /**
@@ -2504,7 +2523,16 @@ const createTalentPoolSubmission = (data = {}) => {
     WHERE id = ?
   `).run(cvFileId, coverLetterFileId, nowIso(), submissionId);
 
-  return getAdminTalentPoolEntry(submissionId);
+  const entry = getAdminTalentPoolEntry(submissionId);
+  createDashboardNotification({
+    type: "talent-pool",
+    title: "New talent pool CV",
+    detail: `${entry?.fullName || "A jobseeker"} joined the talent pool${entry?.desiredRoles ? ` (${entry.desiredRoles})` : ""}.`,
+    tone: "info",
+    relatedType: "talent-pool",
+    relatedId: submissionId
+  });
+  return entry;
 };
 
 const mapEmployerSubmissionRow = (row) => ({
@@ -4854,18 +4882,9 @@ const createInboxMessage = (data = {}) => {
     `).run(cvFileId, coverLetterFileId, nowIso(), messageId);
   }
 
-  const message = getAdminMessage(messageId);
-  createDashboardNotification({
-    type: "message",
-    title: message.isApplication ? "Application message received" : "Message received",
-    detail: `${message.name} sent ${message.subject || "a dashboard message"}.`,
-    tone: message.isApplication ? "urgent" : "info",
-    relatedType: "message",
-    relatedId: message.id,
-    createdAt: message.receivedAt
-  });
-
-  return message;
+  // Inbox messages are still stored, but no longer raise notifications: applicants,
+  // talent pool CVs and employer requests create their own notifications directly.
+  return getAdminMessage(messageId);
 };
 
 const getAdminMessage = (id) => {
@@ -5467,6 +5486,7 @@ export const careersDb = {
   listRecentDashboardNotifications,
   getLatestDashboardNotificationTimestamp,
   markDashboardNotificationRead,
+  markAllDashboardNotificationsRead,
   deleteDashboardNotification,
   listEmployerSubmissionsSince,
   getLatestEmployerSubmissionTimestamp,

@@ -45,6 +45,10 @@ services:
         value: https://roxannemcp.onrender.com
       - key: MCP_CLIENT_ID
         value: app_7149c1099ab1f240
+      - key: MCP_ENDPOINT
+        value: https://roxannemcp.onrender.com
+      - key: MCP_API_KEY
+        sync: false
       - key: MCP_SECRET
         sync: false
       - key: MCP_SCOPES

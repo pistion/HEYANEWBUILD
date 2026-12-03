@@ -1,0 +1,24 @@
+// chips — moved from styles.css lines 701-723
+
+/* Tags / chips */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  background: var(--chip);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tag.orange { background: var(--primary-soft); color: var(--primary-ink); }
+.tag.gold { background: var(--gold-soft); color: var(--gold-ink); }
+.tag.green { background: var(--success-soft); color: var(--success); }
+.tag.red { background: var(--danger-soft); color: var(--danger); }
+.tag.blue { background: var(--info-soft); color: var(--info); }
+.tag.outline { background: transparent; border: 1px solid var(--line); }
+.tag.dot::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+}

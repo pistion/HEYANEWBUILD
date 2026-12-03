@@ -1,0 +1,271 @@
+// pipedrive — moved from styles.css lines 5191-5460
+
+/* ── Pipedrive CRM Config Panel ─────────────────────────────────────── */
+.pd-config-panel {
+  border-left: 3px solid var(--c-success);
+}
+
+.pd-config-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pd-config-panel__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pd-config-panel__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.pd-sync-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ── Pipedrive Sync Confirm Modal ───────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(var(--c-black-rgb) / 0.48);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(2px);
+}
+
+.modal-box {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgb(var(--c-black-rgb) / 0.24), 0 2px 8px rgb(var(--c-black-rgb) / 0.12);
+  width: 100%;
+  max-width: 480px;
+  animation: modal-in 0.18s ease;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+.pd-confirm-modal {
+  padding: 32px;
+}
+
+.pd-confirm-modal__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.pd-confirm-modal__title {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+.pd-confirm-modal__body {
+  font-size: var(--fs-md);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.pd-confirm-modal__body p {
+  margin: 0 0 16px;
+}
+
+.pd-confirm-modal__data-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.pd-confirm-modal__data-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: var(--fs-md);
+  color: var(--ink);
+  font-weight: var(--fw-medium);
+}
+
+.pd-confirm-modal__data-icon {
+  font-size: var(--fs-xl);
+  width: 24px;
+  text-align: center;
+}
+
+.pd-confirm-modal__notice {
+  background: var(--info-soft);
+  border: 1px solid rgb(var(--c-info-rgb) / 0.18);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: var(--fs-base);
+  color: var(--info);
+  line-height: 1.5;
+}
+
+.pd-confirm-modal__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* ── Pipedrive env-var status banner ────────────────────────────────── */
+.pd-env-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+}
+
+.pd-env-banner--ok {
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid rgb(var(--c-success-rgb) / 0.2);
+}
+
+.pd-env-banner--warn {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  border: 1px solid rgb(var(--c-accent-rgb) / 0.25);
+}
+
+.pd-env-banner__icon {
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-lg);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+/* ── Pipedrive middleware UI ─────────────────────────────────────────── */
+
+/* Delete confirmation modal — option buttons */
+.pd-delete-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms;
+}
+.pd-delete-option:hover:not(:disabled) {
+  background: var(--c-cream);
+  border-color: var(--muted-2);
+}
+.pd-delete-option:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.pd-delete-option.accent {
+  background: var(--danger-soft, var(--c-danger-soft));
+  border-color: rgb(var(--c-danger-rgb) / 0.25);
+  color: var(--c-danger);
+}
+.pd-delete-option.accent:hover:not(:disabled) {
+  background: var(--c-danger-border);
+  border-color: rgb(var(--c-danger-rgb) / 0.45);
+}
+
+/* Inline phone editing */
+.applicant-phone-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.applicant-phone-field {
+  flex: 1;
+  min-width: 130px;
+  max-width: 240px;
+  height: 30px;
+  padding: 4px 10px;
+  font-size: var(--fs-base);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface, var(--c-surface));
+  color: var(--ink);
+  transition: border-color 120ms;
+}
+.applicant-phone-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--paper);
+}
+
+/* "✓ Synced to Pipedrive" flash tag */
+.pd-sync-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--success-soft, var(--c-success-soft));
+  color: var(--success, var(--c-success));
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  animation: fadeSlideIn 200ms ease-out;
+}
+
+/* applicant-kv layout (used in detail modals) */
+.applicant-kv {
+  display: grid;
+  gap: 4px;
+}
+.applicant-kv__key {
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+.applicant-kv__val {
+  font-size: var(--fs-base);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

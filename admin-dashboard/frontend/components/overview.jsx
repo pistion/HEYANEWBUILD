@@ -250,7 +250,7 @@ function Overview({ role, setView }) {
           background: "var(--ink)",
           color: "var(--paper)",
           padding: "10px 18px",
-          borderRadius: 10,
+          borderRadius: "var(--radius)",
           fontSize: 13,
           boxShadow: "var(--shadow)",
           zIndex: 30

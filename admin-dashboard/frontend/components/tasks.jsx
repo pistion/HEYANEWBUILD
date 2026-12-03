@@ -34,7 +34,7 @@ function Tasks({ role }) {
       <div className="card flush">
         {Object.entries(groups).map(([label, rows]) => rows.length === 0 ? null : (
           <div key={label}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 16px", background: "#faf6ec", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 16px", background: "var(--c-cream)", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
               <span className="mono" style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em", color: label === "Overdue" ? "var(--danger)" : "var(--muted)" }}>{label}</span>
               <span className="mono muted" style={{ fontSize: 11 }}>{rows.length}</span>
             </div>

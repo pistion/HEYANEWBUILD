@@ -403,7 +403,7 @@ function TalentProfile({ talent, onBack, positions = [] }) {
                           {pos.location || "Location not set"}{pos.department ? ` · ${pos.department}` : ""}
                         </div>
                       </div>
-                      <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 20, background: "#dcfce7", color: "#166534", fontWeight: 600, flexShrink: 0 }}>
+                      <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: "var(--radius-2xl)", background: "var(--c-success-wash)", color: "var(--c-success)", fontWeight: 600, flexShrink: 0 }}>
                         {pos.hits} match{pos.hits !== 1 ? "es" : ""}
                       </span>
                     </div>
@@ -632,16 +632,16 @@ function TalentAddModal({ onCancel, onSave }) {
             <div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
                 <label className="mono" style={{ fontSize: 11, color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.07em" }}>Cover letter</label>
-                <div className="cluster" style={{ gap: 0, background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 7, overflow: "hidden", padding: 2 }}>
+                <div className="cluster" style={{ gap: 0, background: "var(--bg)", border: "1px solid var(--line)", borderRadius: "var(--radius-md)", overflow: "hidden", padding: 2 }}>
                   <button
                     className={"btn sm" + (coverMode === "upload" ? " primary" : "")}
-                    style={{ borderRadius: 5, padding: "2px 10px", fontSize: 11 }}
+                    style={{ borderRadius: "var(--radius-sm)", padding: "2px 10px", fontSize: 11 }}
                     onClick={() => setCoverMode("upload")}
                     type="button"
                   >Upload file</button>
                   <button
                     className={"btn sm" + (coverMode === "write" ? " primary" : "")}
-                    style={{ borderRadius: 5, padding: "2px 10px", fontSize: 11 }}
+                    style={{ borderRadius: "var(--radius-sm)", padding: "2px 10px", fontSize: 11 }}
                     onClick={() => setCoverMode("write")}
                     type="button"
                   >Write</button>

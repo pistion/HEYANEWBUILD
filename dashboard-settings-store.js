@@ -31,6 +31,8 @@ const isSafeAvatarUrl = (value) => {
 const allowedViews = new Set(["dashboard", "positions", "applicants", "settings", "requisitions"]);
 const allowedDensity = new Set(["balanced", "dense"]);
 const allowedAccent = new Set(["orange", "gold"]);
+// Dashboard visual themes (admin-dashboard/frontend/scss/themes). "studio" is the default.
+const allowedTheme = new Set(["studio", "heya-classic"]);
 const allowedPermissions = new Set(["read-only", "read-write", "admin-access"]);
 const defaultDashboardEmail = normalizeEmail(process.env.DASHBOARD_ADMIN_EMAIL) || "admin@heya.com.pg";
 const defaultDashboardImageUrl = cleanText(process.env.DASHBOARD_PROFILE_IMAGE_URL || "/imgs/heya-talent-solutions-mark.jpg?v=20260518");
@@ -64,7 +66,8 @@ const defaultSettings = {
     displayPreferences: {
       defaultView: "dashboard",
       density: "balanced",
-      accent: "orange"
+      accent: "orange",
+      theme: "studio"
     },
     createdAt: null,
     updatedAt: null
@@ -78,7 +81,8 @@ const defaultSettings = {
   preferences: {
     defaultView: "dashboard",
     density: "balanced",
-    accent: "orange"
+    accent: "orange",
+    theme: "studio"
   },
   plugins: {
     aiAssistant: true,
@@ -143,7 +147,8 @@ const deriveUsername = (accountSettings = {}, profile = {}) => {
 const sanitizeDisplayPreferences = (input = {}, current = defaultSettings.accountSettings.displayPreferences) => ({
   defaultView: allowedViews.has(input.defaultView) ? input.defaultView : current.defaultView,
   density: allowedDensity.has(input.density) ? input.density : current.density,
-  accent: allowedAccent.has(input.accent) ? input.accent : current.accent
+  accent: allowedAccent.has(input.accent) ? input.accent : current.accent,
+  theme: allowedTheme.has(input.theme) ? input.theme : (current.theme || "studio")
 });
 
 const sanitizeNotificationPreferences = (input = {}, current = defaultSettings.accountSettings.notificationPreferences) => ({
@@ -266,7 +271,8 @@ const syncLegacySettings = (settings) => {
     preferences: {
       defaultView: sanitizeDisplayPreferences(settings.preferences || {}, accountSettings.displayPreferences).defaultView,
       density: sanitizeDisplayPreferences(settings.preferences || {}, accountSettings.displayPreferences).density,
-      accent: sanitizeDisplayPreferences(settings.preferences || {}, accountSettings.displayPreferences).accent
+      accent: sanitizeDisplayPreferences(settings.preferences || {}, accountSettings.displayPreferences).accent,
+      theme: sanitizeDisplayPreferences(settings.preferences || {}, accountSettings.displayPreferences).theme
     },
     plugins,
     mcp,
@@ -292,7 +298,8 @@ const readSettingsFile = () => {
       displayPreferences: sanitizeDisplayPreferences({
         defaultView: raw.accountSettings?.displayPreferences?.defaultView || raw.preferences?.defaultView,
         density: raw.accountSettings?.displayPreferences?.density || raw.preferences?.density,
-        accent: raw.accountSettings?.displayPreferences?.accent || raw.preferences?.accent
+        accent: raw.accountSettings?.displayPreferences?.accent || raw.preferences?.accent,
+        theme: raw.accountSettings?.displayPreferences?.theme || raw.preferences?.theme
       }, seededDefault.accountSettings.displayPreferences),
       notificationPreferences: sanitizeNotificationPreferences(raw.accountSettings?.notificationPreferences || {}, seededDefault.accountSettings.notificationPreferences),
       phone: clampText(raw.accountSettings?.phone, 40),
@@ -383,7 +390,8 @@ const sanitizeSettingsInput = (payload = {}) => {
         displayPreferences: {
           defaultView: payload.accountSettings?.displayPreferences?.defaultView ?? payload.preferences?.defaultView,
           density: payload.accountSettings?.displayPreferences?.density ?? payload.preferences?.density,
-          accent: payload.accountSettings?.displayPreferences?.accent ?? payload.preferences?.accent
+          accent: payload.accountSettings?.displayPreferences?.accent ?? payload.preferences?.accent,
+          theme: payload.accountSettings?.displayPreferences?.theme ?? payload.preferences?.theme
         }
       }, safe.accountSettings)
     : safe.accountSettings;

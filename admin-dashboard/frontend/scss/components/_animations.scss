@@ -1,0 +1,144 @@
+// animations — moved from styles.css lines 2714-2856
+
+/* ===== Checklist "satisfying" effect ===== */
+.check-item {
+  transition: background 150ms;
+}
+.check-item.checked .check-box.done {
+  animation: checkPop 320ms cubic-bezier(.34,1.56,.64,1);
+}
+.check-item.checked span:nth-child(2) {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--muted-2);
+  transition: color 200ms;
+}
+@keyframes checkPop {
+  0%   { transform: scale(1);   }
+  40%  { transform: scale(1.35); }
+  70%  { transform: scale(0.92); }
+  100% { transform: scale(1);   }
+}
+.check-box svg {
+  animation: checkDraw 240ms ease-out;
+}
+@keyframes checkDraw {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1);   }
+}
+
+/* ===== Publish animation overlay ===== */
+.publish-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(var(--c-ink-warm-rgb) / 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  animation: fadeIn 220ms ease-out;
+}
+.publish-modal {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  width: min(520px, 92vw);
+  padding: 28px 32px;
+  box-shadow:  var(--shadow-lg);
+  animation: liftIn 320ms cubic-bezier(.34,1.56,.64,1);
+}
+.publish-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.publish-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-6xl);
+  line-height: 1.1;
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+.publish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.publish-step {
+  display: flex; align-items: center; gap: 12px;
+  font-size: var(--fs-base);
+  color: var(--muted-2);
+  opacity: 0.5;
+  transition: color 200ms, opacity 200ms;
+}
+.publish-step.active {
+  color: var(--ink);
+  opacity: 1;
+}
+.publish-step.done {
+  color: var(--ink-2);
+  opacity: 1;
+}
+.publish-step .check-box.done {
+  animation: checkPop 320ms cubic-bezier(.34,1.56,.64,1);
+}
+
+.spinner {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--muted-2);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 600ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.publish-complete {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-2);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 320ms, transform 320ms;
+}
+.publish-complete.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.big-check {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--success);
+  color: var(--c-white);
+  display: grid; place-items: center;
+  animation: popIn 380ms cubic-bezier(.34,1.56,.64,1);
+}
+.big-check svg { width: 18px; height: 18px; }
+.publish-done-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  line-height: 1;
+}
+.publish-done-sub {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes liftIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+@keyframes popIn {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}

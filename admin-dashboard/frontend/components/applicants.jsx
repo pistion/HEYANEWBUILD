@@ -1749,7 +1749,7 @@ function ApplicantApplicationHistory({ applicantId }) {
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div className="card-title" style={{ margin: 0 }}>Application history</div>
           {hasHistory && (
-            <span style={{ fontSize: 11, fontWeight: 700, padding: "1px 7px", borderRadius: 20, background: "#fef3c7", color: "#92400e", border: "1px solid #fcd34d" }}>
+            <span style={{ fontSize: 11, fontWeight: 700, padding: "1px 7px", borderRadius: "var(--radius-2xl)", background: "var(--c-warning-soft)", color: "var(--c-warning-ink)", border: "1px solid var(--c-warning-light)" }}>
               ⚠ {history.length} other application{history.length !== 1 ? "s" : ""}
             </span>
           )}
@@ -1875,9 +1875,9 @@ function RejectionReasonModal({ applicantName, onConfirm, onCancel }) {
 
 /* ── Stage history timeline ──────────────────────────────────────────────── */
 const STAGE_COLORS = {
-  new: "#6c757d", applied: "#6c757d", screening: "#0a1e3d",
-  shortlisted: "#0a7aff", interview: "#7c3aed",
-  offer: "#D4AF55", hired: "#16a34a", rejected: "#dc2626"
+  new: themeColor("slate"), applied: themeColor("slate"), screening: themeColor("navy"),
+  shortlisted: themeColor("info-vivid"), interview: themeColor("violet"),
+  offer: themeColor("accent"), hired: themeColor("success-bright"), rejected: themeColor("danger-bright")
 };
 
 function ApplicantStageHistory({ applicantId }) {
@@ -1916,7 +1916,7 @@ function ApplicantStageHistory({ applicantId }) {
               {history.map((entry, index) => (
                 <div key={entry.id || index} className="stage-timeline-entry">
                   <div className="stage-timeline-line" />
-                  <div className="stage-timeline-dot" style={{ background: STAGE_COLORS[entry.to_stage] || "#999" }} />
+                  <div className="stage-timeline-dot" style={{ background: STAGE_COLORS[entry.to_stage] || "var(--c-steel)" }} />
                   <div className="stage-timeline-content">
                     <div style={{ fontWeight: 500, fontSize: 13 }}>
                       {entry.from_stage ? <span style={{ color: "var(--muted)" }}>{stageLabel(entry.from_stage)} → </span> : null}
@@ -1939,11 +1939,11 @@ function ApplicantStageHistory({ applicantId }) {
 
 /* ── File verification badges ────────────────────────────────────────────── */
 const FILE_VERIFICATION_STATUSES = [
-  { id: "pending_review",     label: "Pending Review",     color: "#d97706" },
-  { id: "valid",              label: "Valid",               color: "#16a34a" },
-  { id: "invalid",            label: "Invalid",             color: "#dc2626" },
-  { id: "expired",            label: "Expired",             color: "#6b7280" },
-  { id: "needs_resubmission", label: "Needs Resubmission",  color: "#7c3aed" }
+  { id: "pending_review",     label: "Pending Review",     color: themeColor("warning") },
+  { id: "valid",              label: "Valid",               color: themeColor("success-bright") },
+  { id: "invalid",            label: "Invalid",             color: themeColor("danger-bright") },
+  { id: "expired",            label: "Expired",             color: themeColor("slate") },
+  { id: "needs_resubmission", label: "Needs Resubmission",  color: themeColor("violet") }
 ];
 
 function ApplicantFilesVerification({ applicantId }) {
@@ -2015,8 +2015,8 @@ function ApplicantFilesVerification({ applicantId }) {
 
 /* ── Offer detail panel ──────────────────────────────────────────────────── */
 const OFFER_STATUS_COLORS = {
-  pending: "#d97706", sent: "#0a1e3d", accepted: "#16a34a",
-  rejected: "#dc2626", expired: "#6b7280", withdrawn: "#6b7280", closed: "#6b7280"
+  pending: themeColor("warning"), sent: themeColor("navy"), accepted: themeColor("success-bright"),
+  rejected: themeColor("danger-bright"), expired: themeColor("slate"), withdrawn: themeColor("slate"), closed: themeColor("slate")
 };
 
 function ApplicantOfferPanel({ applicantId }) {
@@ -2051,13 +2051,13 @@ function ApplicantOfferPanel({ applicantId }) {
             <div style={{ color: "var(--muted)", fontSize: 13 }}>No offer records found for this applicant.</div>
           )}
           {!loading && offers && offers.map((offer) => {
-            const statusColor = OFFER_STATUS_COLORS[offer.offer_status] || "#999";
+            const statusColor = OFFER_STATUS_COLORS[offer.offer_status] || themeColor("steel");
             const historyEntries = (() => { try { return JSON.parse(offer.history_json || "[]"); } catch { return []; } })();
             return (
               <div key={offer.id} className="offer-panel-card">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                   <span style={{ fontWeight: 600, fontSize: 14 }}>Offer #{offer.id}</span>
-                  <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 20, background: statusColor + "18", color: statusColor, border: `1px solid ${statusColor}44` }}>
+                  <span style={{ fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: "var(--radius-2xl)", background: statusColor + "18", color: statusColor, border: `1px solid ${statusColor}44` }}>
                     {offer.offer_status}
                   </span>
                 </div>
@@ -2404,7 +2404,7 @@ function ApplicantPhoto({ applicant }) {
       <img
         src={photoUrl}
         alt={applicant.name || "Applicant"}
-        style={{ width: 72, height: 72, borderRadius: 18, objectFit: "cover", border: "1px solid var(--line)" }}
+        style={{ width: 72, height: 72, borderRadius: "var(--radius-2xl)", objectFit: "cover", border: "1px solid var(--line)" }}
       />
     );
   }
@@ -2420,11 +2420,11 @@ function ApplicantPhoto({ applicant }) {
     <div style={{
       width: 72,
       height: 72,
-      borderRadius: 18,
+      borderRadius: "var(--radius-2xl)",
       display: "grid",
       placeItems: "center",
-      background: "linear-gradient(135deg, #f7d7bf, #f2b38d)",
-      color: "#7a2f0b",
+      background: "linear-gradient(135deg, var(--c-danger-soft), var(--c-peach))",
+      color: "var(--c-warning-ink)",
       fontWeight: 700,
       border: "1px solid var(--line)"
     }}>

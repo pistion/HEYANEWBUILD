@@ -1,0 +1,63 @@
+// activity-calendar — moved from styles.css lines 841-902
+
+/* Activity feed */
+.feed { display: flex; flex-direction: column; }
+.feed-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.feed-row:last-child { border-bottom: 0; }
+.feed-row .who { font-weight: var(--fw-semibold); }
+.feed-row .what { color: var(--ink-2); }
+.feed-row .time { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+
+/* Calendar */
+.cal-grid { display: grid; grid-template-columns: 64px repeat(5, 1fr); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--paper); }
+.cal-head { display: contents; }
+.cal-head > div {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--c-cream);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.cal-head > div .day-num { color: var(--ink); font-size: var(--fs-2xl); font-family: var(--font-display); text-transform: none; letter-spacing: -0.01em; }
+.cal-head > div.today { background: var(--primary-soft); color: var(--primary-ink); }
+.cal-head > div.today .day-num { color: var(--primary-ink); }
+.cal-times { display: contents; }
+.cal-time {
+  font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--muted);
+  border-right: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line-2);
+  padding: 6px 8px;
+  text-align: right;
+  height: 48px;
+}
+.cal-slot {
+  border-right: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line-2);
+  height: 48px;
+  position: relative;
+}
+.cal-slot:last-child { border-right: 0; }
+.cal-event {
+  position: absolute; left: 4px; right: 4px;
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+  font-size: var(--fs-xs);
+  background: var(--info-soft);
+  color: var(--info);
+  border-left: 3px solid var(--info);
+  overflow: hidden;
+}
+.cal-event.orange { background: var(--primary-soft); color: var(--primary-ink); border-color: var(--primary); }
+.cal-event.gold { background: var(--gold-soft); color: var(--gold-ink); border-color: var(--gold); }
+.cal-event.green { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+.cal-event .title { font-weight: var(--fw-semibold); }
+.cal-event .who { font-family: var(--font-mono); font-size: var(--fs-2xs); opacity: 0.85; }

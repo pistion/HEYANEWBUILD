@@ -1,0 +1,67 @@
+@use "../abstracts/palette" as *;
+@use "../abstracts/tokens" as *;
+@use "../abstracts/mixins" as *;
+
+// =============================================================
+// DEFAULT THEME — "HEYA Classic": navy + gold, serif headings.
+// 1) Raw palette and tokens as CSS variables.
+// 2) Semantic names the components use (--bg, --primary, --line ...),
+//    pointing at palette colours. Re-point these to restyle by role.
+// =============================================================
+:root {
+  @include color-vars($palette);
+  @include token-vars("font", $font-families);
+  @include token-vars("fs", $font-sizes);
+  @include token-vars("fw", $font-weights);
+  @include token-vars("radius", $radii);
+  @include token-vars("shadow", $shadows);
+  @include spacing-vars($spacing);
+
+  // Surfaces
+  --bg: var(--c-bg);
+  --paper: var(--c-white);
+  --surface: var(--c-surface);
+  --chip: var(--c-bg);
+  // Text
+  --ink: var(--c-ink);
+  --ink-2: var(--c-primary);
+  --muted: var(--c-grey);
+  --muted-2: var(--c-steel);
+  // Borders
+  --line: rgb(var(--c-primary-rgb) / 0.12);
+  --line-2: rgb(var(--c-primary-rgb) / 0.08);
+  // Brand
+  --primary: var(--c-primary);
+  --primary-ink: var(--c-primary-ink);
+  --primary-soft: var(--c-primary-soft);
+  --gold: var(--c-accent);
+  --gold-soft: var(--c-accent-soft);
+  --gold-ink: var(--c-accent-ink);
+  // Status
+  --success: var(--c-success);
+  --success-soft: var(--c-success-soft);
+  --danger: var(--c-danger);
+  --danger-soft: var(--c-danger-soft);
+  --info: var(--c-info);
+  --info-soft: var(--c-info-soft);
+  // App chrome (sidebar, navigation, top bar)
+  --app-bg: var(--bg);
+  --topbar-bg: var(--bg);
+  --sidebar-bg: var(--paper);
+  --nav-hover-bg: var(--c-sand-light);
+  --nav-active-bg: var(--ink);
+  --nav-active-ink: var(--paper);
+  --nav-active-count-bg: rgb(var(--c-white-rgb) / 0.12);
+}
+
+// Settings → "Density: dense"
+[data-density="dense"] {
+  @include spacing-vars($spacing-dense);
+}
+
+// Settings → "Accent: gold"
+[data-accent="gold"] {
+  --primary: var(--c-accent);
+  --primary-ink: var(--c-accent-ink);
+  --primary-soft: var(--c-accent-soft);
+}

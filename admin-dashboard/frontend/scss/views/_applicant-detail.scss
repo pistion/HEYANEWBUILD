@@ -1,0 +1,170 @@
+// applicant-detail — moved from styles.css lines 5022-5190
+
+/* ── page-head flex-wrap so the download button can sit inline ─────── */
+.page-head { flex-wrap: wrap; align-items: flex-start; }
+
+/* ── Stage history timeline ─────────────────────────────────────────── */
+.stage-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 8px;
+}
+
+.stage-timeline-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.stage-timeline-entry:last-child {
+  padding-bottom: 0;
+}
+
+.stage-timeline-entry:last-child .stage-timeline-line {
+  display: none;
+}
+
+.stage-timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.stage-timeline-line {
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.stage-timeline-content {
+  flex: 1;
+  padding-top: 0;
+}
+
+/* ── File verification row ──────────────────────────────────────────── */
+.file-verification-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.file-verification-badge {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  padding: 2px 8px;
+  border-radius: var(--radius-2xl);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+
+/* ── Offer panel card ───────────────────────────────────────────────── */
+.offer-panel-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.offer-panel-card:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Duplicate badge (Item 9) ───────────────────────────────────────── */
+.duplicate-badge {
+  display: inline-block;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  padding: 1px 6px;
+  border-radius: var(--radius-2xl);
+  background: var(--c-warning-soft);
+  color: var(--c-warning-ink);
+  border: 1px solid var(--c-warning-light);
+  font-family: var(--font-mono);
+  margin-top: 3px;
+}
+
+/* ── Metrics tab (Item 10) ──────────────────────────────────────────── */
+.metrics-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.metrics-stat-card {
+  padding: 20px;
+}
+
+.metrics-big-stat {
+  font-size: var(--fs-10xl);
+  font-weight: var(--fw-extrabold);
+  color: var(--navy, var(--c-navy));
+  line-height: 1;
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+}
+
+.metrics-offer-row-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.metrics-offer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.metrics-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.metrics-funnel-step {}
+
+.metrics-rejection-row {}
+
+/* ── Talent pool tags & staleness (Item 8) ──────────────────────────── */
+.talent-tag-pill {
+  background: var(--c-bg) !important;
+  color: var(--c-info-bright) !important;
+  border: 1px solid var(--c-primary-border) !important;
+}
+
+.talent-stale-pill {
+  background: var(--c-warning-wash) !important;
+  color: var(--c-warning-dark) !important;
+  border: 1px solid var(--c-accent-pale) !important;
+}
+
+.talent-match-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}

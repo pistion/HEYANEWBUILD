@@ -1,0 +1,39 @@
+@use "sass:map";
+@use "sass:color";
+@use "sass:meta";
+
+// Writes a colour map as --c-<name> and --c-<name>-rgb variables.
+@mixin color-vars($colors) {
+  @each $name, $value in $colors {
+    --c-#{$name}: #{$value};
+    --c-#{$name}-rgb: #{color.channel($value, "red", $space: rgb)} #{color.channel($value, "green", $space: rgb)} #{color.channel($value, "blue", $space: rgb)};
+  }
+}
+
+// Writes any token map as --<prefix>-<name> (or --<prefix> when name is "").
+@mixin token-vars($prefix, $tokens) {
+  @each $name, $value in $tokens {
+    @if $name == "" {
+      --#{$prefix}: #{meta.inspect($value)};
+    } @else {
+      --#{$prefix}-#{$name}: #{meta.inspect($value)};
+    }
+  }
+}
+
+@mixin spacing-vars($spacing) {
+  @each $name, $value in $spacing {
+    --#{$name}: #{$value};
+  }
+}
+
+// A theme = a set of palette overrides (and optional token overrides) applied under
+// [data-theme="<name>"] on <html>. Only the colours you list change.
+@mixin theme($name, $colors: (), $tokens: ()) {
+  [data-theme="#{$name}"] {
+    @include color-vars($colors);
+    @each $prefix, $map in $tokens {
+      @include token-vars($prefix, $map);
+    }
+  }
+}

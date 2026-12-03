@@ -1,0 +1,23 @@
+<%
+  // Inline SVG lockup of the HEYA Talent Solutions logo (navy H + wordmark).
+  // Pass a unique logoId per include so gradient ids never collide on a page.
+  const lid = (typeof logoId !== "undefined" && logoId) ? logoId : "logo";
+%>
+<svg class="brand__logo" xmlns="http://www.w3.org/2000/svg" viewBox="40 80 1920 490" role="img" aria-labelledby="<%= lid %>-title">
+  <title id="<%= lid %>-title">HEYA Talent Solutions</title>
+  <defs>
+    <linearGradient id="<%= lid %>-silver" x1="150" y1="520" x2="700" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8e949c"/><stop offset=".45" stop-color="#f5f6f8"/><stop offset="1" stop-color="#9aa0a8"/>
+    </linearGradient>
+  </defs>
+  <path fill="#0d1f4f" d="M210 88H380V180H482V88H650V565H482V400H380V565H210Z"/>
+  <path fill="#0d1f4f" d="M215 575Q-40 510 380 255Q80 455 215 575Z"/>
+  <path fill="#fff" d="M110 548Q222 268 732 232Q338 412 110 548Z"/>
+  <path fill="url(#<%= lid %>-silver)" d="M140 528Q245 288 712 240Q330 398 140 528Z"/>
+  <rect x="726" y="90" width="5" height="475" fill="#0d1f4f"/>
+  <g fill="#0d1f4f" font-family="Manrope, 'Arial Black', Arial, sans-serif">
+    <text x="772" y="385" font-size="330" font-weight="800" textLength="1168" lengthAdjust="spacingAndGlyphs">HEYA</text>
+    <text x="776" y="510" font-size="130" font-weight="700" textLength="1160" lengthAdjust="spacingAndGlyphs">TALENT SOLUTIONS</text>
+  </g>
+  <path fill="#c8102e" d="M765 558Q1350 510 1935 558Q1350 528 765 558Z"/>
+</svg>

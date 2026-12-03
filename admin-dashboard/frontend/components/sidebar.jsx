@@ -1,5 +1,5 @@
-// Sidebar nav with personalized account identity from settings.
-function Sidebar({ view, setView, counts, settings }) {
+// Sidebar nav with brand mark and settings link.
+function Sidebar({ view, setView, counts }) {
   const items = [
     { id: "dashboard", label: "Dashboard", Icon: I.Home },
     { id: "employers", label: "Employers", Icon: I.Building, count: counts.employers },
@@ -14,18 +14,12 @@ function Sidebar({ view, setView, counts, settings }) {
     { id: "reports", label: "Reports", Icon: I.Activity },
   ];
 
-  const accountSettings = settings?.accountSettings || {};
-  const profile = settings?.profile || {};
-  const displayName = accountSettings.fullName || profile.displayName || profile.username || "Dashboard Admin";
-  const username = profile.username || (accountSettings.email ? accountSettings.email.split("@")[0] : "dashboard-admin");
-  const initials = displayName.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase() || "DA";
-
   return (
     <aside className="sidebar">
       <div className="brand">
-        <div className="brand-mark">H</div>
-        <div>
-          <div className="brand-name">HEYA<em>/</em>desk</div>
+        <img className="brand-mark" src="/imgs/heya-h-mark.svg" alt="" />
+        <div className="brand-text">
+          <div className="brand-name">HEYA</div>
           <div className="brand-sub">Talent Solutions</div>
         </div>
       </div>
@@ -43,15 +37,6 @@ function Sidebar({ view, setView, counts, settings }) {
         <div className={"nav-item" + (view === "settings" ? " active" : "")} onClick={() => setView("settings")}>
           <I.Settings className="nav-icon" />
           <span>Accounts</span>
-        </div>
-        <div className="sidebar-account">
-          <div className="avatar tone-c sidebar-account__avatar">
-            {(accountSettings.avatarUrl || profile.avatarUrl) ? <img src={accountSettings.avatarUrl || profile.avatarUrl} alt={displayName} /> : initials}
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <div className="sidebar-account__name">{displayName}</div>
-            <div className="mono sidebar-account__meta">@{username}</div>
-          </div>
         </div>
       </div>
     </aside>

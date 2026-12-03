@@ -1,0 +1,48 @@
+// =============================================================
+// HEYA dashboard stylesheet — entry point.
+// Compiled by the server (server.js → /dashboard-assets/styles.css).
+//
+//   abstracts/  palette, tokens, mixins   ← change the look here
+//   themes/     default theme + custom themes
+//   base/       reset and element defaults
+//   layout/     app shell, sidebar, topbar
+//   components/ reusable pieces (buttons, cards, tables, modals…)
+//   views/      page-specific styles
+//   utilities/  helpers
+//
+// Order matters: partials are listed in the same order as the old styles.css.
+// =============================================================
+@use "themes/default";
+@use "themes/studio";
+@use "themes/custom";
+@use "base/_reset";
+@use "layout/_app-shell";
+@use "layout/_topbar";
+@use "components/_page-header";
+@use "components/_buttons";
+@use "components/_cards";
+@use "utilities/_grid";
+@use "components/_stat-card";
+@use "components/_chips";
+@use "components/_table";
+@use "components/_pipeline";
+@use "components/_activity-calendar";
+@use "views/ai/_panel";
+@use "views/ai/_markdown";
+@use "views/ai/_effects";
+@use "views/_jobs-talent";
+@use "components/_charts";
+@use "components/_misc";
+@use "views/_requisition-form";
+@use "views/_positions";
+@use "components/_share-popup";
+@use "components/_toast";
+@use "components/_animations";
+@use "views/_requisition-flow";
+@use "components/_modals";
+@use "views/_screening";
+@use "views/_talent-pool";
+@use "views/_settings";
+@use "views/_analytics";
+@use "views/_applicant-detail";
+@use "views/_pipedrive";

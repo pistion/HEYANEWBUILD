@@ -464,6 +464,12 @@ window.HEYA_API = {
     });
   },
 
+  markAllNotificationsRead() {
+    return this.request("/api/admin/notifications/read-all", {
+      method: "POST"
+    });
+  },
+
   deleteNotification(id) {
     return this.request(`/api/admin/notifications/${encodeURIComponent(id)}`, {
       method: "DELETE"

@@ -1,0 +1,23 @@
+// table — moved from styles.css lines 724-745
+
+/* Table */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th, .tbl td {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: var(--fs-base);
+  border-bottom: 1px solid var(--line-2);
+}
+.tbl th {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: var(--fw-medium);
+  background: var(--c-cream);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0;
+}
+.tbl tr:hover td { background: var(--c-cream); }
+.tbl td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }

@@ -1,0 +1,92 @@
+@use "../abstracts/mixins" as *;
+
+// =============================================================
+// "STUDIO LIGHT" THEME — clean neutral greys, Plus Jakarta Sans type, soft rounded
+// cards, dark primary buttons and green/blue status colours.
+// Turned on with <html data-theme="studio"> (Settings → Theme).
+// Only what differs from HEYA Classic is listed here.
+// =============================================================
+[data-theme="studio"] {
+  @include color-vars((
+    // Neutrals
+    "ink": #171717,
+    "ink-soft": #343434,
+    "grey": #858585,
+    "steel": #a0a0a0,
+    "sand-light": #e7e7e7,
+    "cream": #fafafa,
+    // Surfaces
+    "bg": #f5f5f5,
+    "surface": #fafafa,
+    // Primary = near-black buttons and active states
+    "primary": #202124,
+    "primary-ink": #111111,
+    "primary-2": #333333,
+    "primary-soft": #ededed,
+    "primary-tint": #f4f4f4,
+    "primary-border": #dedede,
+    "navy": #202124,
+    "navy-ink": #111111,
+    // Accent (gold dots)
+    "accent": #e9b947,
+    "accent-strong": #d49c29,
+    "accent-ink": #a3781c,
+    "accent-soft": #fbf1d6,
+    "accent-pale": #f5e2ad,
+    // Status
+    "success": #18b879,
+    "success-soft": #e6f8ef,
+    "success-border": #c7ecd9,
+    "success-bright": #25a66d,
+    "info": #3997dc,
+    "info-soft": #e8f3fc,
+    "info-bright": #3695cf,
+    "info-vivid": #4da8e8,
+    "violet": #7377d9,
+    "pink": #df4cce,
+  ));
+
+  @include token-vars("font", (
+    "sans": ("Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif),
+    "display": ("Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif),
+    "mono": ("Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace),
+  ));
+
+  @include token-vars("radius", (
+    "xs": 6px,
+    "sm": 8px,
+    "md": 11px,
+    "": 12px,
+    "lg": 16px,
+    "xl": 17px,
+    "2xl": 20px,
+  ));
+
+  @include token-vars("shadow", (
+    "sm": (0 1px 2px rgb(0 0 0 / 0.02)),
+    "": (0 1px 2px rgb(0 0 0 / 0.04)),
+    "lg": (0 16px 40px -16px rgb(0 0 0 / 0.18)),
+  ));
+
+  // App chrome
+  --app-bg: var(--c-white);
+  --topbar-bg: var(--c-white);
+  --sidebar-bg: #f0f0f0;
+  --chip: var(--c-primary-tint);
+  --nav-hover-bg: #e7e7e7;
+  --nav-active-bg: #dedede;
+  --nav-active-ink: var(--c-ink);
+  --nav-active-count-bg: rgb(0 0 0 / 0.06);
+  --line: #e5e5e5;
+  --line-2: #ededed;
+}
+
+// Page titles: semibold sans-serif instead of the Classic serif
+[data-theme="studio"] .page-title {
+  font-size: var(--fs-6xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+}
+[data-theme="studio"] .page-title em {
+  font-style: normal;
+}

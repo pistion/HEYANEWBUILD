@@ -24,7 +24,7 @@ function Jobs() {
       </div>
 
       <div className="card flush">
-        <div className="req-row" style={{ borderBottom: "1px solid var(--line)", background: "#faf6ec" }}>
+        <div className="req-row" style={{ borderBottom: "1px solid var(--line)", background: "var(--c-cream)" }}>
           <div></div>
           <div className="mono" style={{ fontSize: 10, color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.08em" }}>Role</div>
           <div className="mono" style={{ fontSize: 10, color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.08em" }}>Hiring panel</div>

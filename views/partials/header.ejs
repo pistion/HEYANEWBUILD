@@ -38,16 +38,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/jpeg" href="/imgs/heya-talent-solutions-mark.jpg?v=20260518" />
+  <link rel="icon" type="image/svg+xml" href="/imgs/heya-h-mark.svg?v=20261203" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="/site.css?v=20260524-applysheet" />
+  <link rel="stylesheet" href="/site.css?v=20261203-logo" />
 </head>
 <body class="page site-loading" id="<%= bodyIdText %>">
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="site-loader" id="site-loader" aria-hidden="false">
     <div class="site-loader__card" role="status" aria-live="polite" aria-label="Loading site">
       <div class="site-loader__animation">
-        <img class="site-loader__logo" src="/imgs/heya-talent-solutions-mark.jpg?v=20260518" alt="" width="96" height="64" />
+        <img class="site-loader__logo" src="/imgs/heya-badge.svg?v=20261203" alt="" width="64" height="64" />
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66" class="site-loader__spinner" role="presentation">
           <defs>
             <linearGradient id="site-loader-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -76,13 +76,7 @@
   <header class="site-header" role="banner">
     <div class="container header__inner">
       <a class="brand" href="/" aria-label="HEYA Talent Solutions home">
-        <span class="brand__mark" aria-hidden="true">
-          <img src="/imgs/heya-talent-solutions-mark.jpg?v=20260518" alt="" width="56" height="37" />
-        </span>
-        <span class="brand__text">
-          <span class="brand__name">HEYA Talent Solutions</span>
-          <span class="brand__line">Strategic Talent Acquisition Partner</span>
-        </span>
+        <%- include('logo-color', { logoId: 'hdr-logo' }) %>
       </a>
 
       <nav class="nav" aria-label="Primary navigation">
@@ -132,7 +126,7 @@
       <div class="mobile-menu__profile">
         <div class="mobile-menu__profile-main">
           <span class="mobile-menu__avatar" aria-hidden="true">
-            <img src="/imgs/heya-talent-solutions-mark.jpg?v=20260518" alt="" width="56" height="37" />
+            <img src="/imgs/heya-h-mark.svg?v=20261203" alt="" width="40" height="40" />
           </span>
           <span class="mobile-menu__profile-copy">
             <strong>HEYA Talent Solutions</strong>

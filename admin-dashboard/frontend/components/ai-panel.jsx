@@ -98,7 +98,7 @@ async function compressImageForRoxanne(file) {
   for (let attempt = 0; attempt < 8; attempt += 1) {
     canvas.width = width;
     canvas.height = height;
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = themeColor("white");
     ctx.fillRect(0, 0, width, height);
     ctx.drawImage(img, 0, 0, width, height);
     blob = await canvasToBlob(canvas, "image/jpeg", quality);
@@ -449,7 +449,7 @@ function extractScore(text) {
 
 function ScoreWidget({ score, max }) {
   const pct = Math.min(Math.round((score / max) * 100), 100);
-  const color = pct >= 75 ? "#4ade80" : pct >= 50 ? "#D4AF55" : "#f87171";
+  const color = pct >= 75 ? themeColor("success-light") : pct >= 50 ? themeColor("accent") : themeColor("danger-light");
   return (
     <div className="roxanne-score-widget">
       <div className="roxanne-score-header">

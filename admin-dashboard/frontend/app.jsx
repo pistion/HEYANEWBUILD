@@ -1,6 +1,7 @@
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "accent": "orange",
   "density": "balanced",
+  "theme": "studio",
   "fontDisplay": "Instrument Serif",
   "showAI": true
 }/*EDITMODE-END*/;
@@ -210,6 +211,9 @@ function App() {
     if (displayPreferences.density) {
       setTweak("density", displayPreferences.density);
     }
+    if (displayPreferences.theme) {
+      setTweak("theme", displayPreferences.theme);
+    }
     if (typeof settings.plugins?.aiAssistant === "boolean") {
       setTweak("showAI", settings.plugins.aiAssistant);
     }
@@ -220,6 +224,7 @@ function App() {
   React.useEffect(() => {
     document.documentElement.dataset.accent = tweaks.accent || "orange";
     document.documentElement.dataset.density = tweaks.density || "balanced";
+    document.documentElement.dataset.theme = tweaks.theme || "studio";
   }, [tweaks]);
 
   React.useEffect(() => {
@@ -413,6 +418,11 @@ function App() {
 
   async function markNotificationRead(notificationId) {
     await window.HEYA_API.markNotificationRead(notificationId);
+    await loadNotifications();
+  }
+
+  async function markAllNotificationsRead() {
+    await window.HEYA_API.markAllNotificationsRead();
     await loadNotifications();
   }
 
@@ -634,6 +644,7 @@ function App() {
           notifications={dashboardNotifications}
           notificationSummary={notificationSummary}
           onMarkNotificationRead={markNotificationRead}
+          onMarkAllNotificationsRead={markAllNotificationsRead}
           onDeleteNotification={deleteNotification}
           settings={settings}
           messages={messages}

@@ -1,0 +1,38 @@
+// buttons — moved from styles.css lines 578-614
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.btn:hover { background: var(--c-sand-light); }
+.btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.btn.primary:hover { background: var(--c-black); }
+.btn.accent {
+  background: var(--primary);
+  color: var(--c-white);
+  border-color: var(--primary);
+}
+.btn.accent:hover { filter: brightness(0.95); }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.ghost:hover { background: var(--paper); }
+.btn.sm { padding: 5px 9px; font-size: var(--fs-sm); border-radius: var(--radius-sm); }
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.ifield:focus-visible,
+.stage-select:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(var(--c-info-rgb) / 0.18);
+  border-color: var(--info);
+}

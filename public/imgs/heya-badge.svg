@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-label="HEYA Talent Solutions">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f3f5"/><stop offset=".5" stop-color="#9ca1a8"/><stop offset="1" stop-color="#eef0f2"/>
+    </linearGradient>
+    <linearGradient id="s" x1="150" y1="520" x2="700" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8e949c"/><stop offset=".45" stop-color="#f5f6f8"/><stop offset="1" stop-color="#9aa0a8"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1f4f"/><stop offset=".6" stop-color="#0a4aa3"/><stop offset="1" stop-color="#0d1f4f"/>
+    </linearGradient>
+    <clipPath id="inner"><circle cx="627" cy="627" r="588"/></clipPath>
+  </defs>
+  <circle cx="627" cy="627" r="624" fill="#0d1f4f"/>
+  <circle cx="627" cy="627" r="604" fill="url(#ring)"/>
+  <circle cx="627" cy="627" r="588" fill="#fff"/>
+  <g clip-path="url(#inner)">
+    <path fill="url(#ring)" d="M180 1060C480 1140 760 980 1100 1015L1100 1260L180 1260Z"/>
+    <path fill="url(#wave)" d="M260 1110C560 1170 800 1030 1100 1045L1100 1260L260 1260Z"/>
+  </g>
+  <g transform="translate(247 84) scale(.92)">
+    <path fill="#0d1f4f" d="M210 88H380V180H482V88H650V565H482V400H380V565H210Z"/>
+    <path fill="#0d1f4f" d="M215 575Q-40 510 380 255Q80 455 215 575Z"/>
+    <path fill="#fff" d="M110 548Q222 268 732 232Q338 412 110 548Z"/>
+    <path fill="url(#s)" d="M140 528Q245 288 712 240Q330 398 140 528Z"/>
+  </g>
+  <g fill="#0d1f4f">
+    <rect x="158" y="713" width="142" height="9"/><rect x="957" y="713" width="142" height="9"/>
+  </g>
+  <g fill="#0d1f4f" font-family="'Arial Black', Manrope, Arial, sans-serif" font-weight="900">
+    <text x="322" y="776" font-size="172" textLength="636" lengthAdjust="spacingAndGlyphs">HEYA</text>
+    <text x="165" y="858" font-size="86" textLength="930" lengthAdjust="spacingAndGlyphs">TALENT SOLUTIONS</text>
+    <text x="175" y="958" font-size="36" textLength="900" lengthAdjust="spacing">TALENT <tspan fill="#c8102e">|</tspan> MOBILIZATION <tspan fill="#c8102e">|</tspan> WORKFORCE <tspan fill="#c8102e">|</tspan> TRAINING</text>
+  </g>
+  <path fill="#c8102e" d="M200 912Q627 858 1055 912Q627 874 200 912Z"/>
+</svg>

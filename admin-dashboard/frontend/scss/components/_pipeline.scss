@@ -1,0 +1,96 @@
+// pipeline — moved from styles.css lines 746-840
+
+/* Pipeline kanban */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(240px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.kanban-col {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  display: flex; flex-direction: column;
+  min-height: 480px;
+}
+.kanban-col.drag-over { border-color: var(--primary); background: var(--c-warning-wash); }
+.kanban-col-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 12px 8px;
+  border-bottom: 1px solid var(--line-2);
+}
+.kanban-col-head .name {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+.kanban-col-head .name::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+}
+.kanban-col[data-stage="sourced"] .name::before { background: var(--c-stone-light); }
+.kanban-col[data-stage="applied"] .name::before { background: var(--info); }
+.kanban-col[data-stage="screen"] .name::before { background: var(--primary); }
+.kanban-col[data-stage="interview"] .name::before { background: var(--gold); }
+.kanban-col[data-stage="offer"] .name::before { background: var(--success); }
+.kanban-col[data-stage="hired"] .name::before { background: var(--ink); }
+
+.kanban-col-head .count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.kanban-list {
+  padding: 8px;
+  display: flex; flex-direction: column; gap: 8px;
+  flex: 1;
+}
+.cand-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  cursor: grab;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.cand-card:active { cursor: grabbing; }
+.cand-card.dragging { opacity: 0.4; }
+.cand-card .top { display: flex; align-items: center; gap: 8px; }
+.cand-card .name { font-weight: var(--fw-semibold); font-size: var(--fs-base); }
+.cand-card .role { font-size: var(--fs-sm); color: var(--muted); }
+.cand-card .meta {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.cand-card .meta .sep { color: var(--muted-2); }
+.cand-card .bar {
+  height: 3px; border-radius: var(--radius-pill); background: var(--chip);
+  position: relative; overflow: hidden;
+}
+.cand-card .bar > i {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: var(--primary);
+  border-radius: inherit;
+}
+
+/* Progress bar generic */
+.progress { height: 6px; border-radius: var(--radius-pill); background: var(--chip); overflow: hidden; position: relative; }
+.progress > i { position: absolute; inset: 0; right: auto; background: var(--ink); border-radius: inherit; }
+.progress.gold > i { background: var(--gold); }
+.progress.orange > i { background: var(--primary); }
+
+/* Funnel */
+.funnel { display: flex; flex-direction: column; gap: 6px; }
+.funnel-row { display: grid; grid-template-columns: 110px 1fr 70px 70px; align-items: center; gap: 12px; font-size: var(--fs-base); }
+.funnel-row .label { font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.funnel-row .bar { height: 22px; border-radius: var(--radius-xs); background: var(--chip); position: relative; overflow: hidden; }
+.funnel-row .bar > i { position: absolute; inset: 0; right: auto; background: var(--ink); border-radius: inherit; }
+.funnel-row .bar > i.alt { background: var(--primary); }
+.funnel-row .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.funnel-row .conv { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--muted); text-align: right; }
