@@ -9682,3 +9682,11 @@ body.apply-modal-open {
   .founder__grid { grid-template-columns: 1fr; }
   .founder__photo { max-width: 240px; justify-self: start; }
 }
+
+/* Mobile menu fix: the header's backdrop-filter makes it the containing block
+   for the fixed .mobile-menu, so after scrolling the menu opened off-screen
+   while body scroll was locked. Drop the filter while the menu is open. */
+body.menu-open .site-header {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
