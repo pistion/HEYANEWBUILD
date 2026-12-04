@@ -9615,7 +9615,23 @@ body.apply-modal-open {
   background: rgba(214, 28, 36, .08); color: #d61c24; font-size: 1rem;
 }
 .founder__body .text-link { justify-self: start; }
-@media (max-width: 520px) {
+.founder__cards li { height: 100%; box-sizing: border-box; }
+/* Desktop: intro text left, highlight cards right (fills the space the photo used to take) */
+@media (min-width: 1100px) {
+  .founder__body {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    row-gap: 1rem;
+    align-items: start;
+  }
+  .founder__body > .eyebrow { grid-column: 1; grid-row: 1; }
+  .founder__body > h2 { grid-column: 1; grid-row: 2; }
+  .founder__body > .founder__lead { grid-column: 1; grid-row: 3; }
+  .founder__body > .text-link { grid-column: 1; grid-row: 4; }
+  .founder__cards { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
+}
+@media (max-width: 600px) {
   .founder__cards { grid-template-columns: 1fr; }
   .founder__cards li { padding: .85rem 1rem; }
 }
