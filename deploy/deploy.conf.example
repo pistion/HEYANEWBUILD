@@ -1,0 +1,36 @@
+# /etc/heya/deploy.conf  (owner root, mode 0644). Read by /usr/local/sbin/heya-deploy.
+# Holds paths and names only. Never put secrets here; the app keeps using /var/heya/app/.env.
+
+# Live application directory PM2 runs from (code is copied in; .env/data/uploads are never touched)
+APP_DIR=/var/heya/app
+
+# New releases are built here, one directory per deploy. Never deleted automatically.
+RELEASES_DIR=/var/heya/releases
+
+# Backups (SQLite snapshot, dashboard settings, previous code). Never deleted automatically.
+BACKUP_DIR=/var/heya/backups
+
+# Production data (read for backups only)
+DATA_DB=/var/heya/data/website_data.sqlite
+SETTINGS_FILE=/var/heya/data/dashboard-settings.json
+
+# OS user/group that owns /var/heya/app and the data files (the user node runs as)
+APP_USER=heya
+APP_GROUP=heya
+
+# OS user whose PM2 daemon runs the app, and the PM2 process name (see: pm2 ls)
+PM2_USER=heya
+PM2_APP_NAME=heya
+
+# Directory that contains node, npm and pm2 for that user (see: which node)
+NODE_BIN_DIR=/usr/bin
+REQUIRED_NODE_MAJOR=24
+
+# Live health endpoint (server.js answers "OK") and a free local port for the smoke boot
+HEALTH_URL=http://127.0.0.1:9000/health
+SMOKE_PORT=9099
+HEALTH_TIMEOUT=120
+SMOKE_TIMEOUT=120
+
+# Refuse to deploy with less free disk than this (MB)
+MIN_FREE_MB=1024

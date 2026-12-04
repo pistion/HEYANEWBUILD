@@ -6,40 +6,49 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   check:
-    name: Syntax & Env Check
-    runs-on: ubuntu-latest
+    name: Install, native modules & syntax
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js (version from .nvmrc, same major as production)
         uses: actions/setup-node@v4
         with:
-          node-version: 22.x
+          node-version-file: .nvmrc
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci --omit=dev
-
-      - name: Check server.js syntax
-        run: node --check server.js
-
-      - name: Check all ESM source files
+      - name: Show toolchain
         run: |
-          find . \
-            -name "*.js" \
-            -not -path "./node_modules/*" \
-            -not -path "./.github/*" \
-            -not -name "*.min.js" \
-            -not -name "*.cjs" \
-            -not -path "./admin-dashboard/backend/*" \
-            -not -path "./scripts/test-*" \
-          | while read f; do
-              node --input-type=module < "$f" 2>&1 | grep -i "SyntaxError" && echo "FAIL: $f" || true
-            done
+          node --version
+          npm --version
+
+      # npm ci fails if package-lock.json and package.json disagree,
+      # so this step is also the lockfile consistency check.
+      - name: Install dependencies (reproducible)
+        run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Verify native modules (better-sqlite3, esbuild, sass)
+        run: node scripts/verify-native.js
+
+      # Syntax only: `node --check` parses each file without running it,
+      # so no server is started and no seed script touches a database.
+      - name: Check JavaScript syntax
+        run: |
+          status=0
+          while IFS= read -r f; do
+            node --check "$f" || { echo "FAIL: $f"; status=1; }
+          done < <(git ls-files '*.js' '*.cjs' '*.mjs')
+          exit $status
+
+      - name: Validate deploy scripts
+        run: bash -n deploy/*.sh
 
       - name: Validate Render environment config
         run: node scripts/validate-render-env.js

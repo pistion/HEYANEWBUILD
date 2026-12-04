@@ -1,0 +1,6 @@
+# /etc/sudoers.d/heya-deploy   (install with: visudo -cf this-file && install -o root -g root -m 0440 this-file /etc/sudoers.d/heya-deploy)
+#
+# The deploy user may run ONLY the root-owned deploy script, ONLY with a
+# 40-character git SHA as its argument (regex arguments need sudo >= 1.9.10;
+# Ubuntu 24.04 ships 1.9.15). No other root access.
+heya-deploy ALL=(root) NOPASSWD: /usr/local/sbin/heya-deploy ^[0-9a-f]{40}$
