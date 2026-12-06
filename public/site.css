@@ -9658,3 +9658,37 @@ body.menu-open .site-header {
 
 /* Contact page: founder role line */
 .contact-role { margin: -.4rem 0 1rem; font-size: .9rem; color: var(--muted, #5b6474); }
+
+/* Inner-page heroes: same background as the home/About hero (blue gradient, faded logo, wave) */
+.page-hero.section--dark {
+  position: relative; isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 90% at 75% 40%, #1d46b8 0%, rgba(29,70,184,0) 70%),
+    linear-gradient(100deg, #030c2d 0%, #0a1c52 45%, #12319a 100%);
+  padding-bottom: calc(clamp(3rem, 5.5vw, 5rem) + clamp(50px, 8vw, 120px));
+}
+.page-hero.section--dark .page-hero__cover,
+.page-hero.section--dark .wireframe-canvas { display: none; }
+.page-hero.section--dark::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: clamp(-120px, -4vw, 0px); top: 50%; transform: translateY(-50%);
+  width: min(48vw, 640px); aspect-ratio: 1;
+  background: url("/imgs/heya-badge.svg") center / contain no-repeat;
+  opacity: .07; filter: grayscale(1) brightness(2.2);
+}
+.page-hero.section--dark::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1;
+  height: clamp(70px, 12vw, 170px); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 200' preserveAspectRatio='none'%3E%3Cpath d='M0 150 Q960 0 1920 110 V200 H0Z' fill='%23122f8f'/%3E%3Cpath d='M0 150 Q960 0 1920 110' fill='none' stroke='%23e9edf5' stroke-width='6'/%3E%3Cpath d='M0 172 Q960 30 1920 138' fill='none' stroke='%23d61c24' stroke-width='3'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+}
+@media (max-width: 900px) {
+  .page-hero.section--dark { background: linear-gradient(170deg, #12319a 0%, #0a1c52 45%, #030c2d 100%); }
+  .page-hero.section--dark::before { width: 110vw; right: -40vw; top: 45%; opacity: .09; }
+}
+.page-hero.section--dark h1,
+.page-hero.section--dark .page-hero__inner > p:not(.eyebrow),
+.page-hero.section--dark .page-hero__meta { color: #fff; text-shadow: none; }
+.page-hero.section--dark .page-hero__inner > p:not(.eyebrow) { color: rgba(255,255,255,.85); background: none; padding-inline: 0; }
+.page-hero.section--dark .eyebrow { color: #fff; background: none; border: 0; box-shadow: none; }
+.page-hero.section--dark .learn-more,
+.page-hero.section--dark .learn-more .button-text { color: #fff; }
