@@ -199,6 +199,17 @@ export const dbOps = {
     return db.prepare("SELECT * FROM contact_enquiries ORDER BY id DESC LIMIT ?").all(limit);
   },
 
+  // Read/unread/archive state for the dashboard Messages page (uses the existing status column).
+  setContactEnquiryStatus: (id, status) => {
+    db.prepare("UPDATE contact_enquiries SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?").run(status, id);
+    return db.prepare("SELECT * FROM contact_enquiries WHERE id = ?").get(id);
+  },
+
+  setVacancyEnquiryStatus: (id, status) => {
+    db.prepare("UPDATE vacancy_enquiries SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?").run(status, id);
+    return db.prepare("SELECT * FROM vacancy_enquiries WHERE id = ?").get(id);
+  },
+
   saveVacancyEnquiry: (data) => {
     const {
       fullName,

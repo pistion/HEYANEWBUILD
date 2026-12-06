@@ -83,6 +83,26 @@ function App() {
   const [notificationsOpen, setNotificationsOpen] = React.useState(false);
   const [messagesOpen, setMessagesOpen] = React.useState(false);
   const [messageModalOpen, setMessageModalOpen] = React.useState(false);
+  const [messageCentreUnread, setMessageCentreUnread] = React.useState(0);
+  const handleMessageCentreSummary = React.useCallback((summary) => {
+    if (summary && Number.isFinite(Number(summary.unread))) setMessageCentreUnread(Number(summary.unread));
+  }, []);
+
+  // Unread badge for the Messages icon: load once, then refresh every minute.
+  React.useEffect(() => {
+    let cancelled = false;
+    const loadSummary = async () => {
+      try {
+        const data = await window.HEYA_API.getMessageCentreSummary();
+        if (!cancelled) handleMessageCentreSummary(data.summary);
+      } catch (err) {
+        console.warn("Unable to load message centre summary.", err);
+      }
+    };
+    loadSummary();
+    const timer = window.setInterval(loadSummary, 60000);
+    return () => { cancelled = true; window.clearInterval(timer); };
+  }, [handleMessageCentreSummary]);
   const [applicantsBusy, setApplicantsBusy] = React.useState(false);
   const [talentBusy, setTalentBusy] = React.useState(false);
   const [requisitionsBusy, setRequisitionsBusy] = React.useState(false);
@@ -625,6 +645,9 @@ function App() {
       case "reports":
         body = <ReportsView positions={positions} applicants={applicants} />;
         break;
+      case "messages":
+        body = <MessagesCentre setView={setView} onSummaryChange={handleMessageCentreSummary} />;
+        break;
       case "settings":
         body = <SettingsView settings={settings} onSaveSettings={saveSettings} onSaveAccountSettings={saveAccountSettings} />;
         break;
@@ -654,6 +677,8 @@ function App() {
           onNotificationsOpenChange={setNotificationsOpen}
           onMessagesOpenChange={setMessagesOpen}
           onMessageModalOpenChange={setMessageModalOpen}
+          messageCentreUnread={messageCentreUnread}
+          onOpenMessageCentre={() => setView("messages")}
         />
         {body}
       </div>

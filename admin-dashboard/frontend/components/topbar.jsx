@@ -37,7 +37,9 @@ function Topbar({
   onMessagesChanged,
   onNotificationsOpenChange,
   onMessagesOpenChange,
-  onMessageModalOpenChange
+  onMessageModalOpenChange,
+  messageCentreUnread = 0,
+  onOpenMessageCentre
 }) {
   const [notificationsOpen, setNotificationsOpen] = React.useState(false);
   const [messagesOpen, setMessagesOpen] = React.useState(false);
@@ -55,6 +57,7 @@ function Topbar({
     talent:       "Talent Pool",
     reports:      "Reports",
     settings:     "Accounts",
+    messages:     "Messages",
   };
   const notificationCount = React.useMemo(
     () => Number(notificationSummary.unread || notifications.filter((item) => item.status === "unread").length || 0),
@@ -134,6 +137,21 @@ function Topbar({
         <span className="kbd">⌘K</span>
       </label>
       <div className="topbar-actions">
+        {onOpenMessageCentre && (
+          <button
+            className={"icon-btn messages-btn" + (view === "messages" ? " is-active" : "")}
+            title="Messages"
+            aria-label={messageCentreUnread > 0 ? `Messages, ${messageCentreUnread} unread` : "Messages"}
+            onClick={() => {
+              setNotificationsOpen(false);
+              setMessagesOpen(false);
+              onOpenMessageCentre();
+            }}
+          >
+            <I.Mail />
+            {messageCentreUnread > 0 && <sup className="notif-count">{messageCentreUnread > 9 ? "9+" : messageCentreUnread}</sup>}
+          </button>
+        )}
         <div className="notifications-wrap">
           <button className="icon-btn notifications-btn" title="Notifications" onClick={() => {
             setNotificationsOpen((value) => !value);

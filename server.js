@@ -3580,6 +3580,181 @@ app.delete("/api/admin/notifications/:id", requireDashboardAuth, (req, res) => {
   res.json({ ok: true, notification, summary: careersDb.getDashboardNotificationSummary() });
 });
 
+/* ── Messages centre: every incoming form submission in one list ─────────────
+   Reads from where each form already stores its data (no copies, no schema change):
+   inbox (job applications / CV submissions), contact_enquiries, vacancy_enquiries
+   and employer submissions (advertise form, read-only here; managed under Employers). */
+const MESSAGE_CENTRE_SOURCES = ["inbox", "contact", "vacancy", "employer"];
+const enquiryStatusToMessageStatus = (status) => {
+  const value = cleanText(status).toLowerCase();
+  if (value === "archived") return "archived";
+  if (value === "read") return "read";
+  return "unread";
+};
+const isApplicationService = (service) => cleanText(service).toLowerCase() === "job application / cv submission";
+const detailRows = (pairs) => pairs.filter(([, value]) => cleanText(value)).map(([label, value]) => ({ label, value: String(value) }));
+
+const buildMessageCentreItems = () => {
+  const items = [];
+
+  for (const message of careersDb.listInboxMessages({ limit: 500 })) {
+    items.push({
+      key: `inbox:${message.id}`,
+      source: "inbox",
+      id: String(message.id),
+      category: message.kind === "job-application" ? "Job application" : message.kind === "cv-submission" ? "CV submission" : "General message",
+      status: message.status,
+      name: message.name,
+      email: message.email,
+      phone: message.phone,
+      company: "",
+      subject: message.subject || "Message",
+      body: message.body || "",
+      receivedAt: message.receivedAt || message.createdAt,
+      details: detailRows([
+        ["Position", message.positionTitle],
+        ["Service", message.serviceNeeded],
+        ["Location", message.currentLocation],
+        ["Experience", message.yearsExperience],
+        ["Desired roles", message.desiredRoles],
+        ["Industries", message.industries]
+      ]),
+      files: [
+        message.cvFile?.downloadUrl ? { label: "Download CV", url: message.cvFile.downloadUrl } : null,
+        message.coverLetterFile?.downloadUrl ? { label: "Cover letter", url: message.coverLetterFile.downloadUrl } : null
+      ].filter(Boolean),
+      canChangeStatus: true
+    });
+  }
+
+  for (const row of dbOps.getContactEnquiries()) {
+    // Contact-form job applications are already in the inbox list above.
+    if (isApplicationService(row.service_needed)) continue;
+    items.push({
+      key: `contact:${row.id}`,
+      source: "contact",
+      id: String(row.id),
+      category: "Contact enquiry",
+      status: enquiryStatusToMessageStatus(row.status),
+      name: row.full_name,
+      email: row.email,
+      phone: row.phone || "",
+      company: row.company_name || "",
+      subject: row.service_needed ? `Contact enquiry: ${row.service_needed}` : "Contact enquiry",
+      body: row.message || "",
+      receivedAt: row.submitted_at,
+      details: detailRows([["Company", row.company_name], ["Service needed", row.service_needed], ["Page", row.source_path]]),
+      files: [],
+      canChangeStatus: true
+    });
+  }
+
+  for (const row of dbOps.getVacancyEnquiries()) {
+    items.push({
+      key: `vacancy:${row.id}`,
+      source: "vacancy",
+      id: String(row.id),
+      category: "Vacancy enquiry",
+      status: enquiryStatusToMessageStatus(row.status),
+      name: row.full_name,
+      email: row.email,
+      phone: row.phone || "",
+      company: row.company_name || "",
+      subject: `Vacancy enquiry: ${row.job_title}${row.company_name ? ` - ${row.company_name}` : ""}`,
+      body: row.message || "",
+      receivedAt: row.submitted_at,
+      details: detailRows([
+        ["Company", row.company_name], ["Job title", row.job_title], ["Industry", row.industry],
+        ["Vacancies", row.number_of_vacancies], ["Location", row.location], ["Employment type", row.employment_type],
+        ["Package", row.package_interest]
+      ]),
+      files: [],
+      canChangeStatus: true
+    });
+  }
+
+  for (const sub of careersDb.listEmployerSubmissions({ limit: 500 })) {
+    items.push({
+      key: `employer:${sub.id}`,
+      source: "employer",
+      id: String(sub.id),
+      category: "Employer vacancy request",
+      status: cleanText(sub.status).toLowerCase() === "new" ? "unread" : "read",
+      workflowStatus: sub.status,
+      name: sub.fullName,
+      email: sub.email,
+      phone: sub.phone || "",
+      company: sub.companyName || "",
+      subject: `Advertise request: ${sub.jobTitle}${sub.companyName ? ` - ${sub.companyName}` : ""}`,
+      body: sub.message || sub.additionalMessage || sub.jobDescription || "",
+      receivedAt: sub.createdAt,
+      details: detailRows([
+        ["Reference", sub.code], ["Company", sub.companyName], ["Job title", sub.jobTitle],
+        ["Category", sub.jobCategory || sub.industry], ["Vacancies", sub.numberOfVacancies], ["Location", sub.location],
+        ["Employment type", sub.employmentType], ["Package", sub.packageInterest], ["Deadline", sub.applicationDeadline],
+        ["Workflow status", sub.status]
+      ]),
+      files: [],
+      canChangeStatus: false
+    });
+  }
+
+  items.sort((a, b) => String(b.receivedAt || "").localeCompare(String(a.receivedAt || "")));
+  return items;
+};
+
+const summarizeMessageCentre = (items) => ({
+  total: items.filter((item) => item.status !== "archived").length,
+  unread: items.filter((item) => item.status === "unread").length,
+  archived: items.filter((item) => item.status === "archived").length,
+  bySource: Object.fromEntries(MESSAGE_CENTRE_SOURCES.map((source) => [
+    source,
+    items.filter((item) => item.source === source && item.status === "unread").length
+  ]))
+});
+
+app.get("/api/admin/message-centre", requireDashboardAuth, (_req, res) => {
+  const start = Date.now();
+  const items = buildMessageCentreItems();
+  logDashboardTiming("/api/admin/message-centre", start, items.length);
+  res.json({ ok: true, items, summary: summarizeMessageCentre(items) });
+});
+
+app.get("/api/admin/message-centre/summary", requireDashboardAuth, (_req, res) => {
+  res.json({ ok: true, summary: summarizeMessageCentre(buildMessageCentreItems()) });
+});
+
+app.post("/api/admin/message-centre/:source/:id/status", requireDashboardAuth, (req, res) => {
+  const source = cleanText(req.params.source);
+  const id = Number(req.params.id);
+  const status = cleanText(req.body?.status).toLowerCase();
+  if (!["unread", "read", "archived"].includes(status)) {
+    return respondWithError(res, 400, "Status must be unread, read or archived.", ["status"]);
+  }
+  if (!Number.isInteger(id) || id <= 0) {
+    return respondWithError(res, 400, "Invalid message id.");
+  }
+
+  let updated = null;
+  if (source === "inbox") {
+    updated = careersDb.setMessageStatus(id, status);
+  } else if (source === "contact") {
+    updated = dbOps.setContactEnquiryStatus(id, status === "unread" ? "new" : status);
+  } else if (source === "vacancy") {
+    updated = dbOps.setVacancyEnquiryStatus(id, status === "unread" ? "new" : status);
+  } else if (source === "employer") {
+    return respondWithError(res, 400, "Employer vacancy requests are managed from the Employers page.");
+  } else {
+    return respondWithError(res, 404, "Unknown message source.");
+  }
+
+  if (!updated) {
+    return respondWithError(res, 404, "Message not found.");
+  }
+  const items = buildMessageCentreItems();
+  res.json({ ok: true, item: items.find((item) => item.key === `${source}:${id}`) || null, summary: summarizeMessageCentre(items) });
+});
+
 app.get("/api/admin/messages", requireDashboardAuth, (req, res) => {
   const start = Date.now();
   const messages = careersDb.listInboxMessages({

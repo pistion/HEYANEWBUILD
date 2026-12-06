@@ -1,0 +1,318 @@
+// =============================================================
+// MESSAGES CENTRE — all incoming website messages in one place.
+// Uses theme variables only, so it follows the light / dark themes.
+// =============================================================
+
+.messages-btn { overflow: visible; }
+.messages-btn.is-active { background: var(--primary-soft); color: var(--primary); }
+
+.messages-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.messages-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.messages-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover { border-color: var(--muted-2); }
+
+  &.is-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-ink);
+  }
+}
+
+.messages-filter__count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.messages-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 260px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--muted);
+
+  svg { width: 16px; height: 16px; flex: none; }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+  }
+}
+
+.messages-error {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.messages-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.messages-list {
+  padding: 6px;
+  max-height: calc(100vh - 260px);
+  overflow-y: auto;
+}
+
+.messages-row {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+
+  & + & { border-top: 1px solid var(--line-2); }
+  &:hover { background: var(--chip); }
+  &.is-active { background: var(--primary-soft); }
+
+  &.is-unread {
+    .messages-row__name,
+    .messages-row__subject { color: var(--ink); font-weight: 700; }
+  }
+}
+
+.messages-row__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+.messages-row.is-unread .messages-row__dot { background: var(--danger); }
+
+.messages-row__main {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+
+.messages-row__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.messages-row__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.messages-row__time {
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.messages-row__subject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.messages-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.messages-row__company {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.messages-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--chip);
+  color: var(--ink-2);
+
+  &--contact,
+  &--vacancy { background: var(--info-soft); color: var(--info); }
+  &--inbox { background: var(--success-soft); color: var(--success); }
+  &--employer { background: var(--gold-soft); color: var(--gold-ink); }
+}
+
+.messages-reader {
+  min-height: 360px;
+  padding: 24px;
+}
+
+.messages-reader__inner {
+  display: grid;
+  gap: 18px;
+}
+
+.messages-back { display: none; justify-self: start; }
+
+.messages-reader__subject {
+  margin: 8px 0 4px;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.messages-reader__time {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.messages-sender {
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+
+.messages-sender__name {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.messages-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+
+  div { min-width: 0; }
+
+  dt {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    color: var(--ink);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.messages-body {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.messages-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.messages-muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.messages-empty {
+  padding: 28px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+
+  &--reader {
+    display: grid;
+    place-items: center;
+    gap: 10px;
+    min-height: 300px;
+
+    svg { width: 28px; height: 28px; opacity: .5; }
+  }
+}
+
+// Tablet / phone: one column; the reader replaces the list while a message is open.
+@media (max-width: 900px) {
+  .messages-layout { grid-template-columns: 1fr; }
+  .messages-list { max-height: none; }
+  .messages-reader { display: none; }
+  .messages-layout.has-active {
+    .messages-list { display: none; }
+    .messages-reader { display: block; }
+  }
+  .messages-back { display: inline-flex; }
+  .messages-search { min-width: 0; flex: 1 1 100%; }
+}
