@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(__filename)); // Get current direct
 
 const viewsDir = path.join(__dirname, '..', 'views'); // Corrected path: navigate up one level then into 'views'
 const knowledgeBaseFile = path.join(__dirname, 'knowledge_base.json');
-const businessEmail = String(process.env.BUSINESS_EMAIL || 'admin@heya.com.pg').trim();
+const businessEmail = String(process.env.PUBLIC_CONTACT_EMAIL || 'info@heya.com.pg').trim();
 
 const htmlFilePaths = [
     path.join(viewsDir, 'index.ejs'),

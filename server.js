@@ -113,10 +113,14 @@ app.use(bodyParser.urlencoded({ extended: true, limit: "12mb" }));
 const publicPath = path.join(__dirname, "public");
 app.use(express.static(publicPath));
 
+// Address shown to visitors on the site and by the chatbot. Kept separate from
+// BUSINESS_EMAIL, which SendGrid uses to send and receive enquiry emails.
+const getPublicContactEmail = () => String(process.env.PUBLIC_CONTACT_EMAIL || "info@heya.com.pg").trim();
+
 const render = (res, view, data = {}) => {
   res.render(view, {
     ...data,
-    businessEmail: getBusinessEmail(),
+    businessEmail: getPublicContactEmail(),
     chatbotConfig: {
       apiUrl: getChatbotApiUrl(),
       model: chatbotModel,
@@ -188,7 +192,7 @@ const getChatbotFallbackResponse = (userMessage) => {
   }
 
   if (hasAny("contact", "email", "phone", "call", "location", "address")) {
-    return `You can contact HEYA Talent Solutions by email at ${getBusinessEmail()} or through the Contact page. The team is based in Port Moresby, Papua New Guinea.`;
+    return `You can contact HEYA Talent Solutions by email at ${getPublicContactEmail()}, phone at +675 72080220, or through the Contact page. The team is based in Port Moresby, Papua New Guinea.`;
   }
 
   if (hasAny("industry", "mining", "oil", "gas", "construction", "engineering", "security", "public sector", "government", "private business", "resources", "fifo")) {

@@ -9591,32 +9591,32 @@ body.apply-modal-open {
   .hero-v2__content { padding-block: 120px 96px; }
 }
 
-/* Founder section: text + highlight cards */
+/* Founding leadership section: intro text + experience stat cards */
 .founder__grid { display: block; }
-.founder__body { max-width: 860px; }
-.founder__body { display: grid; gap: 1rem; align-content: center; }
+.founder__body { max-width: 860px; display: grid; gap: 1rem; align-content: center; }
 .founder__body h2 { margin: 0; }
-.founder__lead { margin: 0; max-width: 60ch; }
-.founder__cards {
+.founder__lead { margin: 0; max-width: 60ch; display: grid; gap: .55rem; }
+.founder__lead p { margin: 0; }
+.founder__tagline { font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 700; line-height: 1.4; color: #14213d; }
+.founder__sub { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.5; color: #5b6b86; }
+.founder__more { color: #3a4a66; }
+.founder__more a { font-weight: 700; color: #133b7a; text-decoration: underline; text-underline-offset: 3px; }
+.founder__stats {
   list-style: none; margin: .5rem 0 .25rem; padding: 0;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem;
 }
-.founder__cards li {
-  display: flex; align-items: center; gap: .85rem;
-  margin: 0; padding: 1rem 1.1rem;
+.founder__stats li {
+  display: flex; flex-direction: column; gap: .3rem;
+  margin: 0; padding: 1.25rem 1.15rem; height: 100%; box-sizing: border-box;
   background: #fff; border: 1px solid rgba(19, 59, 122, .1); border-radius: 14px;
   box-shadow: 0 .6rem 1.4rem rgba(19, 59, 122, .07);
-  font-weight: 600; line-height: 1.35; color: #14213d;
 }
-.founder__cards li::before, .founder__cards li::after { content: none; }
-.founder__cards i {
-  flex: none; width: 2.5rem; height: 2.5rem; border-radius: 12px;
-  display: grid; place-items: center;
-  background: rgba(214, 28, 36, .08); color: #d61c24; font-size: 1rem;
-}
+.founder__stats li::before, .founder__stats li::after { content: none; }
+.founder__stats strong { font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1.05; font-weight: 700; color: #c9a13b; }
+.founder__stat-label { font-weight: 700; color: #14213d; }
+.founder__stat-desc { font-size: .92rem; line-height: 1.45; color: #5b6b86; }
 .founder__body .text-link { justify-self: start; }
-.founder__cards li { height: 100%; box-sizing: border-box; }
-/* Desktop: intro text left, highlight cards right (fills the space the photo used to take) */
+/* Desktop: intro text left, stat cards right */
 @media (min-width: 1100px) {
   .founder__body {
     max-width: none;
@@ -9629,11 +9629,11 @@ body.apply-modal-open {
   .founder__body > h2 { grid-column: 1; grid-row: 2; }
   .founder__body > .founder__lead { grid-column: 1; grid-row: 3; }
   .founder__body > .text-link { grid-column: 1; grid-row: 4; }
-  .founder__cards { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
+  .founder__stats { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
 }
 @media (max-width: 600px) {
-  .founder__cards { grid-template-columns: 1fr; }
-  .founder__cards li { padding: .85rem 1rem; }
+  .founder__stats { grid-template-columns: 1fr; }
+  .founder__stats li { padding: 1rem 1.1rem; }
 }
 
 /* Hero v2 — shorter variant for inner pages (About) */
